@@ -101,6 +101,7 @@ body{font-family:-apple-system,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto
 #bub{transition:transform .16s ease-out;position:absolute;left:0;top:0;background:#fff;border-radius:12px;padding:8px 11px;box-shadow:0 6px 18px rgba(0,0,0,.16);white-space:nowrap;z-index:3}
 #cur{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 2px rgba(60,60,60,.35),0 4px 10px rgba(0,0,0,.3);z-index:40}
 .pill{position:absolute;display:flex;align-items:center;gap:10px;background:#0c110f;border:1px solid rgba(255,255,255,.18);color:#fff;font-weight:600;font-size:21px;padding:12px 22px 12px 20px;border-radius:28px;box-shadow:0 12px 28px rgba(0,0,0,.5);white-space:nowrap;z-index:50;height:54px;margin-top:-27px}
+#proTag{position:absolute;left:566px;top:448px;z-index:50;background:#35c79d;color:#06261b;font-weight:700;font-size:15px;padding:6px 12px;border-radius:14px;white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.4)}
 .pill em{font-style:normal;color:#5fe0b8;font-weight:700}
 </style>
 </head>
@@ -192,6 +193,7 @@ body{font-family:-apple-system,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto
  </div>
  <svg id="pl" viewBox="0 0 800 1024" style="position:absolute;inset:0;z-index:49;pointer-events:none"></svg>
  <div id="pills"></div>
+ <div id="proTag">Lună și An: Cheltu Pro</div>
 </div>
 
 <script>
@@ -337,6 +339,7 @@ function render(T){let t=T;const loc={};for(const[h,d]of HOLDS){loc[h]=t-h;if(t>
  PILLS.forEach((P,i)=>{const a=P[1],b=P[2],off=1-p(t,b-.25,b),o=p(t,a,a+.2)*off,k=out(p(t,a+.2,a+.5));
   vis($('pg'+i),o);$('pln'+i).style.strokeDashoffset=1-out(p(t,a+.05,a+.35));
   const e=$('pp'+i);vis(e,k*off);e.style.transform=`translateX(${(P[3]=='r'?-10:10)*(1-k)}px)`});
+ vis($('proTag'),p(ee,2.85,3.1)*(1-p(t,16.35,16.6)));
 }
 
 const stage=$('stage');

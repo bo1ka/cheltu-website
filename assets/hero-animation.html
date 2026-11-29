@@ -312,7 +312,7 @@ function render(T){let t=T;const loc={};for(const[h,d]of HOLDS){loc[h]=t-h;if(t>
  el.save.innerHTML=saved?'<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l5 5 9-11"/></svg> Bon salvat':'Salvează bonul';
  el.save.style.transform=`scale(${1-.07*bump(p(t,10.1,10.45))})`;el.save.style.opacity=p(t,8.7,9.1);
  const hp=io(p(t,11.5,12.1)),bud=2415.5+33*hp;
- el.bud.textContent=fmt(bud);el.pct.textContent=(bud/35).toFixed(1)+'%';el.bbar.style.width=bud/35+'%';el.left.textContent=fmt(3500-bud)+' RON rămași';
+ el.bud.textContent=fmt(bud);el.pct.textContent=(bud/35).toFixed(1)+'%';el.bbar.style.width=bud/35+'%';el.left.textContent=fmt(3500-bud)+' RON rămas';
  const wt=412.3+33*hp,wc=hp>.5?7:6;el.wtot.textContent=fmt(wt)+' RON';el.wcnt.textContent=wc;el.wavg.textContent=fmt(wt/wc)+' RON';
  const nr=out(p(t,11.4,11.9));el.newrec.style.opacity=nr;el.newrec.style.transform=`translateY(${-16*(1-nr)}px) scale(${.96+.04*nr})`;el.today.textContent=(33*nr).toFixed(2)+' RON';
  const lp=out(p(t,13.45,14.4));el.ln.style.strokeDashoffset=1-lp;dots.forEach((e,i)=>e.style.opacity=lp>=i/6-.01?1:0);

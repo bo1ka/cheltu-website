@@ -19,17 +19,20 @@ body{font-family:-apple-system,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto
 .rl.on{background:rgba(0,184,148,.3)}
 #phone{position:absolute;left:222px;top:142px;width:356px;height:741px;transform-style:preserve-3d;will-change:transform}
 .face{position:absolute;inset:0;border-radius:61px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.front{transform:translateZ(13px);padding:4px;background:linear-gradient(135deg,#b9c0bd 0%,#5d6462 18%,#2c302f 45%,#6f7674 72%,#c9cfcc 100%)}
+.front{transform:translateZ(15px);padding:4px;background:linear-gradient(135deg,#b9c0bd 0%,#5d6462 18%,#2c302f 45%,#6f7674 72%,#c9cfcc 100%)}
 .bezel{width:100%;height:100%;border-radius:57px;background:#050606;padding:9px;box-shadow:inset 0 0 0 1px #000,inset 0 0 3px 1px rgba(255,255,255,.12)}
 .edge{position:absolute;inset:0;border-radius:61px;background:linear-gradient(180deg,#aab1ae,#4b5150 12%,#7d8482 50%,#3b403f 88%,#9aa19e)}
 .edge.sh{box-shadow:0 50px 90px rgba(0,0,0,.55)}
-.btn{position:absolute;width:5px;transform:rotateY(90deg) scaleX(2.2);border-radius:2px;background:linear-gradient(180deg,#c3c9c6,#5a605e)}
+.btn{position:absolute;width:5px;transform:rotateY(90deg) scaleX(2.5);border-radius:2px;background:linear-gradient(180deg,#c3c9c6,#5a605e)}
 .glare{position:absolute;inset:0;z-index:35;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.11) 0,rgba(255,255,255,.03) 26%,transparent 26.4%)}
-.back{transform:rotateY(180deg) translateZ(13px);background:linear-gradient(145deg,#2c3835,#141b19);box-shadow:inset 0 0 0 4px #5d6462,inset 0 0 0 5px #1a201e}
-.lens{position:absolute;left:28px;top:28px;width:118px;height:118px;border-radius:32px;background:#1b2321;box-shadow:inset 0 0 0 1px #34403c}
-.lens i{position:absolute;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3c4c57,#05080a 60%);box-shadow:0 0 0 3px #0c1110}
-.lens i:nth-child(1){left:12px;top:12px}.lens i:nth-child(2){right:12px;top:38px}.lens i:nth-child(3){left:12px;bottom:12px}
-.backmark{position:absolute;left:0;right:0;top:50%;text-align:center;font:700 22px ui-rounded,system-ui;color:#3d4d48;letter-spacing:.5px}
+.back{transform:rotateY(180deg) translateZ(15px);background:linear-gradient(160deg,#41474a 0%,#2d3235 46%,#202427 100%);box-shadow:inset 0 0 0 4px #6c7375,inset 0 0 0 5px #1a1e20;overflow:hidden}
+.back:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.07) 44%,transparent 60%),radial-gradient(120% 60% at 20% 0%,rgba(255,255,255,.05),transparent 60%)}
+.cambump{position:absolute;left:17px;top:17px;width:166px;height:166px;border-radius:46px;background:linear-gradient(145deg,#51585b,#33393c 60%,#2b3033);box-shadow:inset 0 1px 1px rgba(255,255,255,.2),inset 0 -1px 2px rgba(0,0,0,.45),0 5px 12px rgba(0,0,0,.5)}
+.clens{position:absolute;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,#0b0e11 0 44%,#1d2226 45% 50%,#9aa1a4 51%,#4d5458 58%,#d3d8da 66%,#62696d 75%,#2c3135 100%);box-shadow:0 4px 7px rgba(0,0,0,.6)}
+.clens:after{content:"";position:absolute;inset:17px;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.75) 0 2px,transparent 3px),radial-gradient(circle at 38% 34%,rgba(110,130,255,.55),transparent 38%),radial-gradient(circle at 64% 68%,rgba(170,90,210,.35),transparent 32%),radial-gradient(circle,#141a21,#020304 72%)}
+.cflash{position:absolute;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#fffbea 0 30%,#e8dbb0 62%,#8a8165);box-shadow:0 0 0 2px #262b2e}
+.clidar{position:absolute;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 40% 38%,#353b3f,#06080a 70%);box-shadow:0 0 0 2px #262b2e}
+.cmic{position:absolute;width:5px;height:5px;border-radius:50%;background:#0b0d0e}
 #screen{position:relative;width:330px;height:715px;border-radius:48px;overflow:hidden;background:#000}
 .island{position:absolute;left:117px;top:12px;width:96px;height:28px;border-radius:14px;background:#000;z-index:30}
 .sc{position:absolute;inset:0;overflow:hidden}
@@ -110,7 +113,7 @@ body{font-family:-apple-system,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto
  <div id="world">
   <div id="paper"></div>
   <div id="phone">
-   <div class="edge sh" style="transform:translateZ(-12px)"></div><div class="edge" style="transform:translateZ(-10px)"></div><div class="edge" style="transform:translateZ(-8px)"></div><div class="edge" style="transform:translateZ(-6px)"></div><div class="edge" style="transform:translateZ(-4px)"></div><div class="edge" style="transform:translateZ(-2px)"></div><div class="edge" style="transform:translateZ(0px)"></div><div class="edge" style="transform:translateZ(2px)"></div><div class="edge" style="transform:translateZ(4px)"></div><div class="edge" style="transform:translateZ(6px)"></div><div class="edge" style="transform:translateZ(8px)"></div><div class="edge" style="transform:translateZ(10px)"></div><div class="edge" style="transform:translateZ(12px)"></div><div class="btn" style="left:-3px;top:150px;height:26px"></div><div class="btn" style="left:-3px;top:200px;height:50px"></div><div class="btn" style="left:-3px;top:262px;height:50px"></div><div class="btn" style="right:-3px;top:230px;height:84px"></div><div class="face back"><div class="lens"><i></i><i></i><i></i></div><div class="backmark">Cheltu</div></div>
+   <div class="edge sh" style="transform:translateZ(-14px)"></div><div class="edge" style="transform:translateZ(-12px)"></div><div class="edge" style="transform:translateZ(-10px)"></div><div class="edge" style="transform:translateZ(-8px)"></div><div class="edge" style="transform:translateZ(-6px)"></div><div class="edge" style="transform:translateZ(-4px)"></div><div class="edge" style="transform:translateZ(-2px)"></div><div class="edge" style="transform:translateZ(0px)"></div><div class="edge" style="transform:translateZ(2px)"></div><div class="edge" style="transform:translateZ(4px)"></div><div class="edge" style="transform:translateZ(6px)"></div><div class="edge" style="transform:translateZ(8px)"></div><div class="edge" style="transform:translateZ(10px)"></div><div class="edge" style="transform:translateZ(12px)"></div><div class="edge" style="transform:translateZ(14px)"></div><div class="btn" style="left:-3px;top:150px;height:26px"></div><div class="btn" style="left:-3px;top:200px;height:50px"></div><div class="btn" style="left:-3px;top:262px;height:50px"></div><div class="btn" style="right:-3px;top:230px;height:84px"></div><div class="face back"><div class="cambump"><i class="clens" style="left:14px;top:14px"></i><i class="clens" style="left:14px;top:88px"></i><i class="clens" style="left:88px;top:51px"></i><b class="cflash" style="left:111px;top:19px"></b><b class="clidar" style="left:111px;top:129px"></b><b class="cmic" style="left:80px;top:31px"></b></div></div>
    <div class="face front"><div class="bezel"><div id="screen"><div class="glare"></div>
     <div class="island"></div>
 

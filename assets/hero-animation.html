@@ -101,10 +101,10 @@ body{font-family:-apple-system,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto
 .crow .ic{border-radius:50%}
 .trk{width:76px;height:17px;border-radius:5px;background:#e4e4e8;overflow:hidden;margin-left:auto}
 .trk i{display:block;height:100%;border-radius:5px;font:700 9px/17px system-ui;color:#fff;padding-left:5px;font-style:normal;white-space:nowrap;overflow:hidden}
-#bub{transition:transform .16s ease-out;position:absolute;left:0;top:0;background:#fff;border-radius:12px;padding:8px 11px;box-shadow:0 6px 18px rgba(0,0,0,.16);white-space:nowrap;z-index:3}
+#bub{position:absolute;left:0;top:0;background:#fff;border-radius:12px;padding:8px 11px;box-shadow:0 6px 18px rgba(0,0,0,.16);white-space:nowrap;z-index:3}
 #cur{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 2px rgba(60,60,60,.35),0 4px 10px rgba(0,0,0,.3);z-index:40}
 .pill{position:absolute;display:flex;align-items:center;gap:10px;background:#0c110f;border:1px solid rgba(255,255,255,.18);color:#fff;font-weight:600;font-size:21px;padding:12px 22px 12px 20px;border-radius:28px;box-shadow:0 12px 28px rgba(0,0,0,.5);white-space:nowrap;z-index:50;height:54px;margin-top:-27px}
-#proTag{position:absolute;left:566px;top:448px;z-index:50;background:#35c79d;color:#06261b;font-weight:700;font-size:15px;padding:6px 12px;border-radius:14px;white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+#proTag{position:absolute;left:566px;top:448px;z-index:50;background:#fff;color:#06705a;font-weight:700;font-size:15px;padding:6px 12px;border-radius:14px;white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.4)}
 .pill em{font-style:normal;color:#5fe0b8;font-weight:700}
 .rt{position:absolute;inset:0;overflow:hidden;color:#fff;font-family:"Inter",-apple-system,system-ui,sans-serif}
 .rt-bars{position:absolute;left:12px;right:12px;top:55px;display:flex;gap:3px}
@@ -133,7 +133,7 @@ body{font-family:-apple-system,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto
 #exp .ex-btn{position:absolute;left:15px;right:15px;top:455px;height:38px;border-radius:19px;background:#fff;color:#3aa883;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;gap:12px}
 #exp .ex-t{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:7.6px;font-weight:500;border-radius:20px;padding:5px 0}
 #exp .ex-rv{will-change:transform,opacity}
-#proTag2{position:absolute;left:566px;top:584px;z-index:50;background:#35c79d;color:#06261b;font-weight:700;font-size:15px;padding:6px 12px;border-radius:14px;white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+#proTag2{position:absolute;left:566px;top:584px;z-index:50;background:#fff;color:#06705a;font-weight:700;font-size:15px;padding:6px 12px;border-radius:14px;white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.4)}
 .fan .fs:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.18)}
 </style>
 </head>
@@ -186,7 +186,7 @@ body{font-family:-apple-system,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto
        <div style="display:flex;justify-content:space-between;font-weight:600;font-size:13px"><span>Buget lunar</span><span class="muted">✎</span></div>
        <div style="display:flex;align-items:baseline;gap:4px;margin-top:8px"><b id="bud" style="font-size:27px;letter-spacing:-.5px">0</b><span class="muted" style="font-size:10.5px">/ 3.500,00 RON</span><b id="pct" style="margin-left:auto;color:#34a853;font-size:16px">0%</b></div>
        <div style="height:5px;border-radius:3px;background:#e4e4e8;margin-top:8px;overflow:hidden"><i id="bbar" style="display:block;height:100%;background:#34c759;border-radius:3px"></i></div>
-       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span id="left" style="background:#e3f6e8;color:#2f9e4f;font-weight:600;font-size:11px;border-radius:12px;padding:4px 10px"></span><span class="muted" style="font-size:12px">Decembrie</span></div>
+       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span id="left" style="background:#e3f6e8;color:#2f9e4f;font-weight:600;font-size:11px;border-radius:12px;padding:4px 10px"></span><span class="muted" style="font-size:12px">Noiembrie</span></div>
       </div>
       <div class="card" style="margin-top:14px">
        <b style="font-size:13px">Raport săptămânal</b>
@@ -198,7 +198,7 @@ body{font-family:-apple-system,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto
        </div>
       </div>
       <div style="display:flex;justify-content:space-between;font-weight:600;font-size:13px;margin:16px 6px 8px"><span>Bonurile de azi</span><span id="today"></span></div>
-      <div class="rec" id="newrec"><div class="ic" data-i="fork" data-c="#ef8f3c"></div><div style="flex:1"><div style="font-size:13px;font-weight:500">Five Coffee Roasters</div><div class="muted" style="font-size:10.5px">27 dec. 2026</div></div><b style="font-size:13px">33.00 RON</b><span class="muted">›</span></div>
+      <div class="rec" id="newrec"><div class="ic" data-i="fork" data-c="#ef8f3c"></div><div style="flex:1"><div style="font-size:13px;font-weight:500">Five Coffee Roasters</div><div class="muted" style="font-size:10.5px">29 nov. 2026</div></div><b style="font-size:13px">33.00 RON</b><span class="muted">›</span></div>
      </div>
      <div class="tabbar" data-tab="0"></div>
     </div>
@@ -210,7 +210,7 @@ body{font-family:-apple-system,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto
      <div id="rscroll" style="position:absolute;left:14px;right:14px;top:92px;padding-bottom:8px">
       <div class="rr" style="height:172px;position:relative;overflow:hidden;margin-bottom:10px"><div id="thumb" style="position:absolute;left:1px;top:0;width:300px;transform:scale(.42);transform-origin:50% 0"></div></div>
       <div class="card">
-       <div class="dr rr"><span class="di" data-i="bld" data-c="#3b82f6"></span><b>Comerciant:</b><span class="dv">FIVE COFFEE<br>ROASTERS S.R.L.</span><span style="color:#b0b0b5;margin-left:6px">☆</span></div><div class="dr rr"><span class="di" data-i="cal" data-c="#3b82f6"></span><b>Data:</b><span class="dv">27 dec. 2026</span></div><div class="dr rr"><span class="di" data-i="clk" data-c="#3b82f6"></span><b>Ora:</b><span class="dv">08:48:00</span></div><div class="dr rr"><span class="di" data-i="hash" data-c="#3b82f6"></span><b>CIF:</b><span class="dv">RO34977086</span></div><div class="dr rr"><span class="di" data-i="fork" data-c="#3b82f6"></span><b>Categorie:</b><span class="dv">Restaurante</span></div><div class="dr rr"><span class="di" data-i="money" data-c="#3b82f6"></span><b>Monedă:</b><span class="dv">RON</span></div>
+       <div class="dr rr"><span class="di" data-i="bld" data-c="#3b82f6"></span><b>Comerciant:</b><span class="dv">FIVE COFFEE<br>ROASTERS S.R.L.</span><span style="color:#b0b0b5;margin-left:6px">☆</span></div><div class="dr rr"><span class="di" data-i="cal" data-c="#3b82f6"></span><b>Data:</b><span class="dv">29 nov. 2026</span></div><div class="dr rr"><span class="di" data-i="clk" data-c="#3b82f6"></span><b>Ora:</b><span class="dv">08:48:00</span></div><div class="dr rr"><span class="di" data-i="hash" data-c="#3b82f6"></span><b>CIF:</b><span class="dv">RO34977086</span></div><div class="dr rr"><span class="di" data-i="fork" data-c="#3b82f6"></span><b>Categorie:</b><span class="dv">Restaurante</span></div><div class="dr rr"><span class="di" data-i="money" data-c="#3b82f6"></span><b>Monedă:</b><span class="dv">RON</span></div>
        <div class="dr rr" style="border-top:1px solid #dcdce0;margin-top:6px;padding-top:12px"><span class="di" data-i="cardo" data-c="#5cc463"></span><b style="font-size:17px">Total:</b><span class="dv" id="rtot" style="color:#5cc463;font-weight:700;font-size:19px"></span></div>
        <div class="rr"><div class="dr"><span class="di" data-i="pct" data-c="#3b82f6"></span><b>TVA</b><span class="dv">5.73</span></div>
         <div style="display:flex;justify-content:space-between;font-size:10.5px;padding:0 0 2px 26px"><span>A 21%</span><span class="muted">5.73</span></div></div>
@@ -288,12 +288,12 @@ const I={
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=I[e.dataset.i](e.dataset.c||'#fff'));
 document.querySelectorAll('.tabbar').forEach(b=>{const on=+b.dataset.tab;b.innerHTML=[['home','Acasă'],['list','Bonuri'],['cam','Scanare'],['chart','Analize'],['gear','Setări']].map((x,i)=>`<div class="tab${i==on?' on':''}">${I[x[0]](i==on?'#3fae8f':'#111')}${x[1]}</div>`).join('')});
 
-const R=[['c b','FIVE COFFEE ROASTERS S.R.L.'],['c','STR. REGELE FERDINAND NR. 22-26'],['c','MUN. CLUJ-NAPOCA, JUD. CLUJ'],['c','CIF: RO34977086'],['hr'],['','CEAI PEPPERMINT'],['','1 BUC x 19.00','19.00 A'],['','GINGER BOOST'],['','1 BUC x 14.00','14.00 A'],['hr'],['B','TOTAL LEI','33.00'],['','NUMERAR LEI','33.00'],['','REST','0.00'],['hr'],['','TOTAL TVA A - 21%','5.73'],['','TOTAL TVA BON','5.73'],['hr'],['','DATA: 27-12-2026','ORA: 08:48'],['c s','BON FISCAL']];
+const R=[['c b','FIVE COFFEE ROASTERS S.R.L.'],['c','STR. REGELE FERDINAND NR. 22-26'],['c','MUN. CLUJ-NAPOCA, JUD. CLUJ'],['c','CIF: RO34977086'],['hr'],['','CEAI PEPPERMINT'],['','1 BUC x 19.00','19.00 A'],['','GINGER BOOST'],['','1 BUC x 14.00','14.00 A'],['hr'],['B','TOTAL LEI','33.00'],['','NUMERAR LEI','33.00'],['','REST','0.00'],['hr'],['','TOTAL TVA A - 21%','5.73'],['','TOTAL TVA BON','5.73'],['hr'],['','DATA: 29-11-2026','ORA: 08:48'],['c s','BON FISCAL']];
 const recHTML='<div class="receipt">'+R.map(r=>r[0]=='hr'?'<div class="rl hr"></div>':`<div class="rl ${r[0]}"><span>${r[1]}</span>${r[2]?`<span>${r[2]}</span>`:''}</div>`).join('')+'</div>';
 $('paper').innerHTML=recHTML;$('thumb').innerHTML=recHTML;$('camrec').innerHTML=recHTML+'<div id="beam"></div>';
 const camLines=[...$('camrec').querySelectorAll('.rl:not(.hr)')];
 
-const WKL='Decembrie 21 - 27';
+const WKL='Noiembrie 23 - 29';
 const tile=(ic,bg,l,v)=>`<div class="tile" style="display:flex;gap:8px;align-items:center"><div class="ic" style="background:${bg}">${I[ic]('#fff')}</div><div style="min-width:0"><div class="muted" style="font-size:10px;white-space:nowrap">${l}</div><b style="font-size:12px;white-space:nowrap">${v}</b></div></div>`;
 const tiles=(a,b,c)=>`<div class="card grid2" style="padding:10px">${tile('card','#3b82f6','Total',a+' RON')}${tile('doc','#5cc463','Bonuri',b)}${tile('div','#f0923f','Medie',c+' RON')}${tile('star','#b63fd9','Magazin favorit','Kaufland')}</div>`;
 const CC={c:['cart','#5cc463','#def3e0','Cumpărături'],r:['fork','#ef8f3c','#fdebd9','Restaurante'],t:['car','#3b82f6','#dfeafd','Transport'],a:['dots','#8a8a8e','#e9e9ed','Altele']};
@@ -307,9 +307,9 @@ $('pgw').innerHTML=tiles('445,30',7,'63,61')+`<div class="card" style="margin-to
  +catCard(WKL,[['c',70,'313,75'],['t',22,'98,55'],['r',7,'33,00']],'wf')
  +listCard('Magazin favorit',WKL,[['KAUFLAND ROMANIA SCS',100,'229,00 RON'],['OMV PETROM MARKETING SRL',43,'98,55 RON'],['LIDL DISCOUNT SRL',23,'52,75 RON'],['FIVE COFFEE ROASTERS S.R.L.',14.4,'33,00 RON'],['CARREFOUR ROMANIA SA',14,'32,00 RON']],'sf')
  +listCard('Produse favorite','Cele mai des cumpărate · '+WKL,[['LAPTE 3,5% 1L',100,'4×'],['PAINE FELIATA 500G',75,'3×'],['BANANE',50,'2×'],['APA PLATA 2L',50,'2×'],['OUA M 10 BUC',50,'2×']],'pf',1)+'<div style="height:80px"></div>';
-$('pgm').innerHTML=tiles('2.448,50',31,'78,98')+barCard('Decembrie',[702.45,648.3,738.85,358.9,0],['S1','S2','S3','S4','S5'],800,[0,250,500,750],'mb',12,10)+catCard('Decembrie',[['c',46,'1.126,31'],['r',28,'685,58'],['t',16,'391,76'],['a',10,'244,85']],'mf');
-$('pgy').innerHTML=tiles('30.216,00',384,'78,69')+barCard('2026',[2210.4,1985.75,2640.1,2305.6,2870.35,2512.9,3105.25,2760.8,2190.45,2455.7,2730.2,2448.5],['ian.','feb.','mar.','apr.','mai','iun.','iul.','aug.','sept.','oct.','nov.','dec.'],3300,[0,1000,2000,3000],'yb',5,6.5)+catCard('2026',[['c',46,'13.899,36'],['r',27,'8.158,32'],['t',16,'4.834,56'],['a',11,'3.323,76']],'yf');
-const Q=c=>[...document.querySelectorAll('.'+c)],FS={wf:Q('wf'),sf:Q('sf'),pf:Q('pf'),mf:Q('mf'),yf:Q('yf')},BS={mb:Q('mb'),yb:Q('yb')},segs=[...$('aseg').children],PL=[WKL,'Decembrie','2026'];
+$('pgm').innerHTML=tiles('2.448,50',31,'78,98')+barCard('Noiembrie',[702.45,648.3,738.85,358.9,0],['S1','S2','S3','S4','S5'],800,[0,250,500,750],'mb',12,10)+catCard('Noiembrie',[['c',46,'1.126,31'],['r',28,'685,58'],['t',16,'391,76'],['a',10,'244,85']],'mf');
+$('pgy').innerHTML=tiles('27.485,80',349,'78,76')+barCard('2026',[2210.4,1985.75,2640.1,2305.6,2870.35,2512.9,3105.25,2760.8,2190.45,2455.7,2448.5,0],['ian.','feb.','mar.','apr.','mai','iun.','iul.','aug.','sept.','oct.','nov.','dec.'],3300,[0,1000,2000,3000],'yb',5,6.5)+catCard('2026',[['c',46,'12.643,47'],['r',27,'7.421,17'],['t',16,'4.397,72'],['a',11,'3.023,44']],'yf');
+const Q=c=>[...document.querySelectorAll('.'+c)],FS={wf:Q('wf'),sf:Q('sf'),pf:Q('pf'),mf:Q('mf'),yf:Q('yf')},BS={mb:Q('mb'),yb:Q('yb')},segs=[...$('aseg').children],PL=[WKL,'Noiembrie','2026'];
 const fill=(c,k)=>FS[c].forEach((e,i)=>e.style.width=e.dataset.w*out(p(k-i*.1,0,.5))+'%'),grow=(c,k,st)=>BS[c].forEach((e,i)=>e.style.height=e.dataset.h*out(p(k-i*st,0,.6))+'px');
 const S1=150,S2=Math.max(S1,$('pgw').offsetHeight-475);
 const WK=[['lun.','KAUFLAND ROMANIA SCS',86.4,1],['mar.','LIDL DISCOUNT SRL',52.75,1],['mie.','',0,0],['joi','KAUFLAND ROMANIA SCS',142.6,2],['vin.','OMV PETROM MARKETING SRL',98.55,1],['sâm.','CARREFOUR ROMANIA SA',32,1],['dum.','FIVE COFFEE ROASTERS S.R.L.',33,1]];
@@ -409,7 +409,7 @@ function render(T){let t=T;const loc={};for(const[h,d]of HOLDS){loc[h]=t-h;if(t>
   co=p(dd,0,.2)*(1-p(dd,2.85,3));bo=p(dd,.5,.62)*(1-p(dd,2.8,2.95));
   el.cur.style.transform=`translate(${lerp(ox+200,ox+x,ap)}px,${lerp(oy+175,oy+y,ap)}px) scale(${1-.25*p(dd,.35,.5)*(1-p(dd,2.8,2.9))})`;
   if(act!=lastAct){lastAct=act;const w=WK[act];el.bday.textContent=w[0];el.bname.textContent=w[1];el.bamt.textContent=fmt(w[2])+' RON';el.bcnt.textContent=w[3]}
-  const bw=el.bub.offsetWidth,bh=el.bub.offsetHeight,bx=Math.max(-4,Math.min(278-bw,PX(act)-bw/2)),by=PYs[act]<64?PYs[act]+14:PYs[act]-bh-12;
+  const bw=el.bub.offsetWidth,bh=el.bub.offsetHeight,bx=Math.max(-4,Math.min(278-bw,x-bw/2)),by=y<64?y+14:y-bh-12;
   el.bub.style.transform=`translate(${bx}px,${by}px)`}
  vis(el.bub,bo);dots.forEach((e,i)=>e.setAttribute('r',i==act&&bo>0?5.2:3.4));
  el.cur.style.opacity=co;

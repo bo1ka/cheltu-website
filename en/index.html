@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="site-version" content="2026.11.19">
+    <title>Cheltu: scan receipts, track spending</title>
+    <meta name="description" content="Take a photo of a receipt and Cheltu reads the store, the items and the total for you. No account. Your receipts stay on your phone.">
+    <meta property="og:title" content="Cheltu: scan receipts, track spending">
+    <meta property="og:description" content="Take a photo of a receipt and Cheltu reads the store, the items and the total for you. No account. Your receipts stay on your phone.">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="ro_RO">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://cheltu.ro/en/">
+    <link rel="canonical" href="https://cheltu.ro/en/">
+    <link rel="alternate" hreflang="ro" href="https://cheltu.ro/">
+    <link rel="alternate" hreflang="en" href="https://cheltu.ro/en/">
+    <link rel="alternate" hreflang="x-default" href="https://cheltu.ro/">
+    <meta property="og:site_name" content="Cheltu">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cheltu: scan receipts, track spending">
+    <meta name="twitter:description" content="No account. No email. No password. Your receipts stay on your phone.">
+    <meta property="og:image" content="https://cheltu.ro/og-image.png">
+    <meta name="twitter:image" content="https://cheltu.ro/og-image.png">
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #EDF1EC;
+            --slip: #FCFDFA;
+            --ink: #0D1B16;
+            --ink-soft: #51605A;
+            --rule: #D3DAD4;
+            --mint: #19C391;
+            --mint-deep: #0A7455;
+            --night: #0A1411;
+            --night-2: #11241D;
+            --night-line: #1F4336;
+            --night-text: #A9BDB5;
+
+            /* aliases used by inline styles in the legal sections */
+            --text-secondary: var(--ink-soft);
+            --green-dark: var(--mint-deep);
+
+            --sans: 'Bricolage Grotesque', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --mono: 'Spline Sans Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+            --wrap: 1120px;
+            --teeth-down: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg);
+            --teeth-up: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--sans);
+            font-size: 17px;
+            line-height: 1.55;
+            color: var(--ink);
+            background: var(--paper);
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+        img { max-width: 100%; display: block; }
+        a { color: inherit; }
+        :focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 6px; }
+        section[id] { scroll-margin-top: 84px; }
+
+        .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+        h1, h2, h3 { font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; }
+        h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
+        h3 { font-size: 1.25rem; letter-spacing: -0.015em; line-height: 1.2; }
+        .lede { color: var(--ink-soft); max-width: 34em; margin-top: 14px; }
+
+        /* ---------- nav ---------- */
+        .nav {
+            position: fixed; inset: 0 0 auto 0; z-index: 100;
+            background: color-mix(in srgb, var(--paper) 86%, transparent);
+            -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--rule);
+        }
+        .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+        .logo { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 1.3rem; letter-spacing: -0.03em; text-decoration: none; }
+        .logo i { width: 11px; height: 11px; border-radius: 50%; background: var(--mint); }
+        .nav-links { display: flex; align-items: center; gap: 30px; }
+        .nav-links a { font-size: 0.94rem; font-weight: 500; color: var(--ink-soft); text-decoration: none; }
+        .nav-links a:hover { color: var(--ink); }
+        .nav-links .get {
+            color: var(--slip); background: var(--ink); padding: 9px 18px; border-radius: 10px; font-weight: 600;
+        }
+        .nav-links .lang { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; border: 1px solid var(--rule); border-radius: 8px; padding: 5px 9px; }
+        .nav-links .lang:hover { border-color: var(--ink-soft); }
+        .nav-links .get:hover { color: var(--slip); background: var(--mint-deep); }
+
+        /* ---------- hero ---------- */
+        .hero { padding: 132px 0 88px; }
+        .hero-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+        .hero h1 { font-size: clamp(2.7rem, 6vw, 4.7rem); font-weight: 800; letter-spacing: -0.04em; line-height: 0.98; }
+        .hero .lede { font-size: 1.2rem; line-height: 1.5; margin-top: 26px; max-width: 29em; }
+        .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; margin-top: 34px; }
+        .badge { display: inline-block; border-radius: 10px; }
+        .badge img { display: block; height: 56px; width: auto; }
+        .proof { display: flex; flex-wrap: wrap; gap: 10px 0; margin-top: 30px; list-style: none; font-size: 0.97rem; color: var(--ink-soft); }
+        .proof li { padding-right: 18px; margin-right: 18px; border-right: 1px solid var(--rule); }
+        .proof li:last-child { border: 0; margin: 0; padding: 0; }
+        .proof b { color: var(--ink); font-weight: 700; }
+        .proof .star { color: #E3A008; letter-spacing: 1px; margin-right: 3px; }
+        .proof .count { font-variant-numeric: tabular-nums; }
+        .proof { align-items: center; }
+        .nocont {
+            white-space: nowrap; display: inline-flex; align-items: center; justify-content: center;
+            width: 168px; height: 56px; padding: 0; box-sizing: border-box; text-align: center;
+            background: var(--mint); color: #05241A; font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; line-height: 1;
+            border-radius: 10px;
+            box-shadow: 0 6px 26px rgba(25, 195, 145, .55);
+            animation: glow 2.8s ease-in-out infinite;
+        }
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 6px 26px rgba(25, 195, 145, .55); }
+            50% { box-shadow: 0 8px 36px rgba(25, 195, 145, .8); }
+        }
+        .hero .lede .brand { color: var(--ink); font-weight: 700; letter-spacing: -0.025em; }
+
+        /* the scan demo */
+        .demo {
+            position: relative; height: 640px; border-radius: 18px; overflow: hidden;
+            background: linear-gradient(160deg, #33c6a9 0%, #00b894 55%, #00a383 100%);
+        }
+        .demo.demo-anim { height: auto; aspect-ratio: 25 / 32; }
+        .demo-anim iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; }
+        .receipt-wrap {
+            position: absolute; left: 6%; top: 40px; width: 252px;
+            transform: rotate(-5deg); transform-origin: 30% 20%;
+            filter: drop-shadow(0 26px 30px rgba(0, 0, 0, .45));
+        }
+        .receipt {
+            position: relative; overflow: hidden;
+            background: var(--slip); color: #20272A;
+            font-family: var(--mono); font-size: 10.5px; line-height: 1.5; letter-spacing: 0.01em;
+            padding: 20px 16px 26px;
+            -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 6px) no-repeat, var(--teeth-down) bottom / 12px 6px repeat-x;
+                    mask: linear-gradient(#000 0 0) top / 100% calc(100% - 6px) no-repeat, var(--teeth-down) bottom / 12px 6px repeat-x;
+        }
+        .receipt .c { text-align: center; }
+        .receipt .shop { font-weight: 600; font-size: 11.5px; }
+        .receipt hr { border: 0; border-top: 1px dashed #9AA4A0; margin: 9px 0; }
+        .receipt .r { display: flex; justify-content: space-between; gap: 8px; }
+        .receipt .tot { font-weight: 600; font-size: 13.5px; margin: 2px 0; }
+        .receipt .fisc { margin-top: 10px; font-weight: 600; letter-spacing: 0.18em; }
+        .beam {
+            position: absolute; left: 0; right: 0; top: 0; height: 64px; pointer-events: none; opacity: 0;
+            background: linear-gradient(to top, rgba(25, 195, 145, .34), rgba(25, 195, 145, 0));
+            border-bottom: 2px solid var(--mint);
+            box-shadow: 0 6px 18px rgba(25, 195, 145, .55);
+            transform: translateY(-100%);
+            animation: sweep 2.4s cubic-bezier(.45, 0, .4, 1) .5s both;
+        }
+        @keyframes sweep {
+            0% { top: 0%; opacity: 0; }
+            8% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 112%; opacity: 0; }
+        }
+
+        .parsed {
+            position: absolute; right: 6%; bottom: 36px; width: 262px;
+            background: linear-gradient(180deg, #0F201A, #0B1713);
+            border: 1.5px solid var(--mint); border-radius: 22px;
+            padding: 22px 22px 20px; color: #E9F2EE;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, .5);
+        }
+        .parsed .ok {
+            position: absolute; right: -14px; top: -16px; width: 44px; height: 44px; border-radius: 50%;
+            background: var(--mint); display: grid; place-items: center;
+            box-shadow: 0 0 0 5px var(--night);
+            animation: pop .45s cubic-bezier(.3, 1.6, .5, 1) 3.1s both;
+        }
+        .parsed .shop { font-size: 1.16rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
+        .parsed .when { font-size: 0.86rem; color: var(--night-text); margin-top: 3px; }
+        .parsed .sum { font-size: 2.05rem; font-weight: 700; letter-spacing: -0.03em; color: var(--mint); margin: 12px 0 10px; line-height: 1; }
+        .parsed dl { border-top: 1px solid var(--night-line); padding-top: 10px; font-size: 0.93rem; }
+        .parsed dl div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+        .parsed dt { color: #D5E2DC; }
+        .parsed dd { font-variant-numeric: tabular-nums; color: var(--night-text); }
+        .parsed .cat {
+            display: inline-block; margin-top: 14px; padding: 5px 14px; border-radius: 999px;
+            background: rgba(25, 195, 145, .16); color: var(--mint); font-size: 0.88rem; font-weight: 600;
+        }
+        .parsed .in { animation: read .45s ease-out both; }
+        .parsed .in.d1 { animation-delay: .95s; }
+        .parsed .in.d2 { animation-delay: 1.1s; }
+        .parsed .in.d3 { animation-delay: 1.55s; }
+        .parsed .in.d4 { animation-delay: 1.8s; }
+        .parsed .in.d5 { animation-delay: 2.15s; }
+        .parsed .in.d6 { animation-delay: 2.4s; }
+        .parsed .in.d7 { animation-delay: 2.6s; }
+        .parsed .in.d8 { animation-delay: 2.95s; }
+        @keyframes read { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+        @keyframes pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+
+        /* ---------- screens ---------- */
+        .screens { padding: 72px 0 96px; }
+        .triptych { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 48px; }
+        .shot { border-radius: 18px; overflow: hidden; background: #00b894; aspect-ratio: 720 / 1000; }
+        .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+        .triptych h3 { margin-top: 24px; }
+        .triptych p { color: var(--ink-soft); margin-top: 8px; max-width: 30em; }
+        .tag { font-size: 0.8rem; font-weight: 600; color: var(--mint-deep); border: 1px solid currentColor; border-radius: 999px; padding: 1px 9px; margin-left: 8px; vertical-align: 3px; letter-spacing: 0; }
+
+        .extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; margin-top: 72px; }
+        .extras div { border-top: 1px solid var(--rule); padding: 22px 0 26px; }
+        .extras p { color: var(--ink-soft); margin-top: 6px; max-width: 32em; }
+
+        /* ---------- retrospectiva ---------- */
+        .retro { padding: 24px 0 104px; }
+        .slides { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin-top: 48px; }
+        .slide {
+            position: relative; aspect-ratio: 9 / 16; border-radius: 30px; overflow: hidden; color: #fff;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+            padding: 0 9%; background: linear-gradient(180deg, var(--a), var(--b));
+        }
+        .slide.total { --a: #08170F; --b: #0F6A3F; }
+        .slide.versus { --a: #04142A; --b: #0B5080; }
+        .slide.ritual { --a: #2B1804; --b: #86500C; }
+        .slide.bought { --a: #2D0C1A; --b: #8A2B45; }
+        .slide .bars { position: absolute; top: 5.5%; left: 6%; right: 6%; display: flex; gap: 4px; }
+        .slide .bars i { flex: 1; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .28); }
+        .slide .bars i.on { background: #fff; }
+        .slide .month { position: absolute; top: 8.5%; left: 6%; right: 6%; display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; color: rgba(255, 255, 255, .85); }
+        .slide .kicker { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.2em; color: rgba(255, 255, 255, .62); margin-bottom: 12px; }
+        .slide .big { font-size: clamp(1.45rem, 2.5vw, 2.05rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; }
+        .slide .sub { font-size: 0.9rem; color: rgba(255, 255, 255, .8); margin-top: 10px; line-height: 1.3; }
+        .slide .mid { font-size: 0.8rem; color: rgba(255, 255, 255, .6); margin: 12px 0; }
+        .retro .first { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--rule); max-width: 44em; color: var(--ink-soft); }
+        .retro .first b { color: var(--ink); }
+
+        /* ---------- privacy band ---------- */
+        .vault {
+            background: var(--night); color: #EEF5F1; padding: 104px 0 96px;
+            -webkit-mask: var(--teeth-up) top / 16px 8px repeat-x, linear-gradient(#000 0 0) bottom / 100% calc(100% - 8px) no-repeat;
+                    mask: var(--teeth-up) top / 16px 8px repeat-x, linear-gradient(#000 0 0) bottom / 100% calc(100% - 8px) no-repeat;
+        }
+        .vault-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+        .vault h2 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; }
+        .vault h2 span { display: block; }
+        .vault p { color: var(--night-text); margin-top: 22px; max-width: 31em; font-size: 1.08rem; }
+        .vault ul { list-style: none; }
+        .vault li {
+            display: flex; align-items: center; gap: 14px; padding: 17px 0;
+            border-top: 1px solid var(--night-line); font-size: 1.13rem; font-weight: 600; letter-spacing: -0.01em;
+        }
+        .vault li:last-child { border-bottom: 1px solid var(--night-line); }
+        .vault li svg { flex: none; color: var(--mint); }
+
+        /* ---------- pricing as two slips ---------- */
+        .pricing { padding: 96px 0; }
+        .slips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; margin-top: 48px; max-width: 880px; align-items: start; }
+        .slip-wrap { filter: drop-shadow(0 18px 26px rgba(13, 27, 22, .13)); }
+        .slip {
+            background: var(--slip); padding: 34px 30px 36px;
+            -webkit-mask: var(--teeth-up) top / 14px 7px repeat-x, linear-gradient(#000 0 0) center / 100% calc(100% - 14px) no-repeat, var(--teeth-down) bottom / 14px 7px repeat-x;
+                    mask: var(--teeth-up) top / 14px 7px repeat-x, linear-gradient(#000 0 0) center / 100% calc(100% - 14px) no-repeat, var(--teeth-down) bottom / 14px 7px repeat-x;
+        }
+        .slip h3 { font-size: 1.5rem; }
+        .slip .for { color: var(--ink-soft); font-size: 0.95rem; margin-top: 4px; }
+        .slip ul { list-style: none; margin: 20px 0 0; border-top: 1px dashed #9AA4A0; padding-top: 14px; }
+        .slip li { position: relative; padding: 6px 0 6px 28px; font-size: 0.98rem; line-height: 1.4; }
+        .slip li::before {
+            content: ''; position: absolute; left: 2px; top: 11px; width: 12px; height: 6px;
+            border-left: 2px solid var(--mint-deep); border-bottom: 2px solid var(--mint-deep); transform: rotate(-45deg);
+        }
+        .slip li.no { color: #8A9590; }
+        .slip li.no::before { border: 0; width: 12px; height: 2px; top: 16px; background: #B4BDB8; transform: none; }
+        .slip .total {
+            display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+            margin-top: 18px; padding-top: 16px; border-top: 1px dashed #9AA4A0;
+            font-family: var(--mono); font-weight: 600;
+        }
+        .slip .total span:first-child { font-size: 0.85rem; letter-spacing: 0.12em; }
+        .slip .total span:last-child { font-size: 1.3rem; letter-spacing: -0.02em; }
+        .slip .alt { font-family: var(--mono); font-size: 0.85rem; color: var(--ink-soft); text-align: right; margin-top: 4px; }
+        .slip .trial { margin-top: 16px; font-weight: 700; color: var(--mint-deep); }
+        .slip.pro .total { background: #D9F5EA; margin-left: -30px; margin-right: -30px; padding: 16px 30px; border-top: 0; margin-top: 20px; }
+
+        /* ---------- what's new, faq, support ---------- */
+        .rows { padding: 0 0 96px; }
+        .row { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 56px; padding: 56px 0; border-top: 1px solid var(--rule); }
+        .row h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+        .row > div:first-child p { color: var(--ink-soft); margin-top: 10px; }
+        #whats-new > p, #whats-new > h2 { display: none; }
+        .update-item { max-width: 40em; }
+        .update-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 12px; }
+        .update-version { font-family: var(--mono); font-weight: 600; font-size: 0.95rem; background: var(--ink); color: var(--slip); padding: 3px 10px; border-radius: 6px; }
+        .update-date { color: var(--ink-soft); font-size: 0.95rem; }
+        .update-item ul { list-style: none; }
+        .update-item li { padding: 5px 0 5px 20px; position: relative; }
+        .update-item li::before { content: ''; position: absolute; left: 2px; top: 15px; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); }
+
+        .faq details { border-bottom: 1px solid var(--rule); max-width: 44em; }
+        .faq details:first-child { border-top: 1px solid var(--rule); }
+        .faq summary {
+            list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px;
+            padding: 18px 0; font-weight: 600; font-size: 1.08rem; letter-spacing: -0.01em;
+        }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq summary::after {
+            content: ''; flex: none; width: 9px; height: 9px; margin-right: 6px;
+            border-right: 2px solid var(--ink-soft); border-bottom: 2px solid var(--ink-soft);
+            transform: rotate(45deg) translate(-2px, -2px); transition: transform .2s;
+        }
+        .faq details[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+        .faq details p { color: var(--ink-soft); padding: 0 40px 20px 0; }
+
+        .mail { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; letter-spacing: -0.025em; text-decoration-color: var(--mint); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+        .mail:hover { color: var(--mint-deep); }
+        .mail + p { color: var(--ink-soft); margin-top: 12px; }
+
+        /* ---------- legal (markup copied verbatim from the current page) ---------- */
+        .legal { background: #E4E9E3; padding: 24px 0 72px; }
+        .privacy-policy { max-width: 800px; margin: 0 auto; padding: 56px 28px 0; font-size: 0.97rem; }
+        .privacy-policy h2 { font-size: 1.7rem; margin-bottom: 8px; }
+        .privacy-policy .updated { font-size: 0.82rem; color: var(--ink-soft); margin-bottom: 24px; }
+        .privacy-section { margin-bottom: 22px; }
+        .privacy-section h3 { font-size: 1.05rem; margin-bottom: 6px; letter-spacing: -0.01em; }
+        .privacy-section p, .privacy-section li { color: var(--ink-soft); }
+        .privacy-section ul { padding-left: 20px; margin-top: 6px; }
+        .privacy-section a { color: var(--mint-deep); }
+        .terms-lang-toggle { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+        .terms-lang-btn {
+            padding: 7px 16px; border-radius: 999px; border: 1px solid #BCC6BF; background: transparent;
+            color: var(--ink-soft); font-family: var(--sans); font-size: 0.9rem; font-weight: 500; cursor: pointer;
+        }
+        .terms-lang-btn:hover { border-color: var(--ink); color: var(--ink); }
+        .terms-lang-btn.active { background: var(--ink); color: var(--slip); border-color: var(--ink); }
+
+        footer { background: var(--night); color: var(--night-text); padding: 36px 0; font-size: 0.92rem; }
+        .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; }
+        .foot nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+        .foot a { text-decoration: none; }
+        .foot a:hover { color: #fff; }
+
+        /* ---------- responsive ---------- */
+        @media (max-width: 940px) {
+            .hero { padding: 108px 0 64px; }
+            .hero-grid, .vault-grid { grid-template-columns: 1fr; gap: 48px; }
+            .slides { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 620px; }
+            .demo { max-width: 560px; }
+            .row { grid-template-columns: 1fr; gap: 24px; padding: 44px 0; }
+            .nav-links a:not(.get):not(.lang) { display: none; }
+            .nav-links { gap: 14px; }
+        }
+        @media (max-width: 760px) {
+            body { font-size: 16px; }
+            .wrap { padding: 0 20px; }
+            .triptych {
+                grid-template-columns: repeat(3, 78%); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+                margin: 36px -20px 0; padding: 0 20px 8px; scrollbar-width: none;
+            }
+            .triptych::-webkit-scrollbar, .slides::-webkit-scrollbar { display: none; }
+            .triptych article, .slide { scroll-snap-align: center; }
+            .slides {
+                grid-template-columns: repeat(4, 62%); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+                margin: 36px -20px 0; padding: 0 20px 8px; scrollbar-width: none;
+            }
+            .slide .big { font-size: 1.6rem; }
+            .retro { padding: 8px 0 72px; }
+            .extras, .slips { grid-template-columns: 1fr; }
+            .extras { margin-top: 48px; }
+            .screens { padding: 48px 0 64px; }
+            .vault { padding: 80px 0 72px; }
+            .pricing { padding: 64px 0; }
+            .demo { height: 600px; border-radius: 14px; }
+            .receipt-wrap { left: 4%; top: 26px; width: 232px; }
+            .parsed { right: 4%; bottom: 24px; width: 236px; padding: 18px; }
+            .privacy-policy { padding: 44px 20px 0; }
+            .proof { gap: 6px 0; }
+            .proof li { border-right: 0; padding-right: 0; margin-right: 22px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .beam, .parsed .in, .parsed .ok, .nocont { animation: none; }
+            .faq summary::after { transition: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="nav">
+        <div class="wrap nav-inner">
+            <a href="#" class="logo"><i></i>Cheltu</a>
+            <nav class="nav-links" aria-label="Main">
+                <a href="#features">Features</a>
+                <a href="#retrospectiva">Month in review</a>
+                <a href="#pricing">Pro</a>
+                <a href="#whats-new">What's new</a>
+                <a href="#faq">FAQ</a>
+                <a href="#support">Support</a>
+                <a class="lang" href="../" hreflang="ro" lang="ro" aria-label="Versiunea în română">RO</a>
+                <a class="get" href="https://apps.apple.com/app/apple-store/id6760303155?pt=128636964&amp;ct=web-cheltu-ro-en&amp;mt=8">Download</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="wrap hero-grid">
+                <div>
+                    <h1>Do you know exactly where your money goes?</h1>
+                    <p class="lede">Take a photo of a receipt and <strong class="brand">Cheltu</strong> reads the store, the items and the total for you. See your spending by category and keep the month's budget under control, right on your phone.</p>
+                    <div class="cta">
+                        <a class="badge" href="https://apps.apple.com/app/apple-store/id6760303155?pt=128636964&amp;ct=web-cheltu-ro-en&amp;mt=8">
+                            <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="168" height="56">
+                        </a>
+                        <span class="nocont">No account</span>
+                    </div>
+                    <ul class="proof">
+                        <li><span class="star" aria-hidden="true">★★★★★</span> <b>5.0</b> on the App Store</li>
+                        <li><b class="count" data-count="6000">6,000+</b> receipts scanned</li>
+                    </ul>
+                </div>
+
+                <div class="demo demo-anim" role="img" aria-label="Animation: Cheltu scans a receipt from Five Coffee Roasters, saves it, shows the budget and the analytics by week, month and year, then the month in review and the export for expense reports.">
+                    <iframe id="heroAnim" src="../assets/hero-animation-en.html?v=1" title="Cheltu: scan, save, analyze, export" aria-hidden="true" tabindex="-1" scrolling="no"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="screens" id="features">
+            <div class="wrap">
+                <h2>After the scan, the rest takes care of itself.</h2>
+                <p class="lede">You type nothing by hand. Every receipt lands in your list, your budget and your charts on its own.</p>
+
+                <div class="triptych">
+                    <article>
+                        <div class="shot"><img src="../assets/screen-home-en.webp" alt="The Cheltu Home screen, with the monthly budget, the weekly report and today's receipts" width="720" height="1094" loading="lazy"></div>
+                        <h3>All your receipts in one place</h3>
+                        <p>Every receipt has its store, date, items and total. The monthly budget and the weekly report update on their own.</p>
+                    </article>
+                    <article>
+                        <div class="shot"><img src="../assets/screen-analytics-en.webp" alt="The Cheltu Analytics screen, with the month's total, the weekly chart and the categories" width="720" height="1094" loading="lazy"></div>
+                        <h3>See where the money goes</h3>
+                        <p>Charts by week, month and year, split by category and compared with the period before.</p>
+                    </article>
+                    <article>
+                        <div class="shot"><img src="../assets/screen-export-en.webp" alt="The Cheltu export screen, with the date range and a summary of the receipts to export" width="720" height="1094" loading="lazy"></div>
+                        <h3>Ready to export <span class="tag">Pro</span></h3>
+                        <p>Export receipts as CSV or PDF, with the seller's tax ID and VAT per rate: one at a time, for a date range, or all at once.</p>
+                    </article>
+                </div>
+
+                <div class="extras">
+                    <div>
+                        <h3>Monthly budget with alerts</h3>
+                        <p>Set a monthly budget and get an alert at 80%, 90% and 100% of it. You can also correct the budgets of past months.</p>
+                    </div>
+                    <div>
+                        <h3>VAT on every receipt</h3>
+                        <p>Cheltu reads the VAT on Romanian receipts, for each rate, and keeps it in the PDF and CSV export.</p>
+                    </div>
+                    <div>
+                        <h3>Prices of the things you buy <span class="tag">Pro</span></h3>
+                        <p>See how the price of the products you buy often changes over time.</p>
+                    </div>
+                    <div>
+                        <h3>Local notifications</h3>
+                        <p>A reminder to scan, an alert for unusual spending and an export reminder at month end. It all happens on your phone.</p>
+                    </div>
+                    <div>
+                        <h3>Lei, euro and three languages</h3>
+                        <p>The app is in Romanian, English and Italian. The currency is detected automatically, and receipts from Italy are read the same way.</p>
+                    </div>
+                    <div>
+                        <h3>Burst scanning</h3>
+                        <p>Cheltu takes several frames of the same receipt and keeps the text it read best.</p>
+                    </div>
+                    <div>
+                        <h3>Home Screen widget</h3>
+                        <p>The month's budget at a glance, without opening the app.</p>
+                    </div>
+                    <div>
+                        <h3>Local backup</h3>
+                        <p>Save your data to a file on your phone, for free. iCloud backup comes with Cheltu Pro.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="retro" id="retrospectiva">
+            <div class="wrap">
+                <h2>At the end of the month, you get its story.</h2>
+                <p class="lede">Month in review shows you in a few screens how much you spent, where you went most often and what you bought most. It's free and it's worked out on your phone, from the receipts you scanned.</p>
+                <div class="slides" role="img" aria-label="Four screens from Month in review, with demo data: total spent, visits versus money, your ritual and the most bought product.">
+                    <div class="slide total">
+                        <div class="bars"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+                        <div class="month"><span>October</span><span>✕</span></div>
+                        <p class="kicker">TOTAL SPENT</p>
+                        <p class="big">3,240.50 RON</p>
+                        <p class="sub">8% less than last month</p>
+                    </div>
+                    <div class="slide versus">
+                        <div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+                        <div class="month"><span>October</span><span>✕</span></div>
+                        <p class="kicker">VISITS VS MONEY</p>
+                        <p class="big">Lidl</p>
+                        <p class="sub">9 visits</p>
+                        <p class="mid">but the money went to</p>
+                        <p class="big">Dedeman</p>
+                        <p class="sub">1,120.00 RON</p>
+                    </div>
+                    <div class="slide ritual">
+                        <div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+                        <div class="month"><span>October</span><span>✕</span></div>
+                        <p class="kicker">YOUR RITUAL</p>
+                        <p class="big">Kaufland</p>
+                        <p class="sub">8 visits, about every 4 days</p>
+                    </div>
+                    <div class="slide bought">
+                        <div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+                        <div class="month"><span>October</span><span>✕</span></div>
+                        <p class="kicker">MOST BOUGHT</p>
+                        <p class="big">Milk 3.5% 1L</p>
+                        <p class="sub">9 times this month</p>
+                    </div>
+                </div>
+                <p class="first"><b>You don't wait a whole month.</b> After your first 5 receipts you see "Your first week in numbers": how much you spent and on what. Month in review then appears for every month with at least 5 receipts.</p>
+            </div>
+        </section>
+
+        <section class="vault">
+            <div class="wrap vault-grid">
+                <div>
+                    <h2><span>No account.</span><span>No email.</span><span>No password.</span></h2>
+                    <p>Cheltu reads receipts right on your phone and works without internet. Your receipts stay with you: we don't see them, we don't sell them, we don't send them anywhere.</p>
+                </div>
+                <ul>
+                    <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ready in 2 seconds, no sign-up</li>
+                    <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Your data stays on your phone</li>
+                    <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nobody sees your spending</li>
+                    <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Backup only if you want it</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="pricing" id="pricing">
+            <div class="wrap">
+                <h2>Start free. Go Pro when you need it.</h2>
+                <p class="lede">Scanning stays unlimited and free. Pro adds the full history, iCloud backup and export, with a 7-day free trial.</p>
+                <div class="slips">
+                    <div class="slip-wrap">
+                        <div class="slip">
+                            <h3>Free</h3>
+                            <p class="for">Forever</p>
+                            <ul>
+                                <li>Unlimited receipt scans</li>
+                                <li>Monthly budget and spending tracking</li>
+                                <li>Weekly spending charts</li>
+                                <li>Month in review and "Your first week in numbers"</li>
+                                <li>The last 4 weeks of analytics, always visible</li>
+                                <li>Local backup included</li>
+                                <li>No account. Data stays on your device</li>
+                                <li class="no">Unlimited analytics history</li>
+                                <li class="no">Monthly and yearly trends</li>
+                                <li class="no">Product price history</li>
+                                <li class="no">iCloud backup</li>
+                                <li class="no">Receipt export</li>
+                            </ul>
+                            <p class="total"><span>TOTAL</span><span>0.00 RON</span></p>
+                        </div>
+                    </div>
+                    <div class="slip-wrap">
+                        <div class="slip pro">
+                            <h3>Cheltu Pro</h3>
+                            <p class="for">For those who keep track month after month</p>
+                            <ul>
+                                <li>Everything in the free version</li>
+                                <li>Unlimited analytics history</li>
+                                <li>Monthly and yearly trends</li>
+                                <li>Price history for the products you buy</li>
+                                <li>iCloud backup</li>
+                                <li>Receipt export: one at a time, for a date range, or all at once</li>
+                            </ul>
+                            <p class="total"><span>TOTAL</span><span>9.99 RON / month</span></p>
+                            <p class="alt">or 59.99 RON / year (6 months free)</p>
+                            <p class="trial">The first 7 days are free on both plans. Prices shown for Romania.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="rows">
+            <div class="wrap">
+                <div class="row">
+                    <div>
+                        <h2>What's new</h2>
+                        <p>The latest version on the App Store.</p>
+                    </div>
+                    <section class="whats-new" id="whats-new">
+        <h2>What's new</h2>
+        <p>The latest updates and improvements to the app.</p>
+
+        <div class="update-item">
+            <div class="update-header">
+                <span class="update-version">v1.5.6</span>
+                <span class="update-date">October 2026</span>
+            </div>
+            <ul>
+                <li>Your first week in numbers: after 5 receipts you see how much you spent and on what.</li>
+                <li>The yearly subscription is now the first option, with free months compared to paying monthly.</li>
+            </ul>
+        </div>
+
+        <div class="update-item">
+            <div class="update-header">
+                <span class="update-version">v1.4.1</span>
+                <span class="update-date">June 2026</span>
+            </div>
+            <ul>
+                <li>Automatic currency detection and a default currency setting</li>
+                <li>Support for international receipts (items and total)</li>
+                <li>Redesigned tab bar with a dedicated scan button</li>
+                <li>A quick "+" button for adding receipts from the receipts list</li>
+                <li>Edit directly on the scanned receipt screen</li>
+                <li>Better zoom on the receipt image</li>
+                <li>More accurate item recognition and improved stability</li>
+            </ul>
+        </div>
+
+        <div class="update-item">
+            <div class="update-header">
+                <span class="update-version">v1.2.1</span>
+                <span class="update-date">April 2026</span>
+            </div>
+            <ul>
+                <li>Monthly budget history, with edits to past months</li>
+                <li>Automatic category update after scanning</li>
+                <li>Local notifications (scan and budget reminders)</li>
+                <li>Receipt export for a date range</li>
+                <li>Burst scanning for more accurate text reading</li>
+            </ul>
+        </div>
+
+        <div class="update-item">
+            <div class="update-header">
+                <span class="update-version">v1.0.1</span>
+                <span class="update-date">March 2026</span>
+            </div>
+            <ul>
+                <li>Official launch of Cheltu</li>
+                <li>Receipt scanning with automatic recognition of the merchant, items and total</li>
+                <li>Weekly, monthly and yearly analytics</li>
+                <li>Monthly budget tracked in real time</li>
+                <li>Home Screen widget</li>
+                <li>Data export and iCloud backup (Pro)</li>
+            </ul>
+        </div>
+    </section>
+                </div>
+
+                <section class="row" id="faq">
+                    <div>
+                        <h2>Frequently asked questions</h2>
+                    </div>
+                    <div class="faq">
+                        <details>
+                            <summary>Do I need an account?</summary>
+                            <p>No. Cheltu works with no account, no email and no password. Install it and start right away.</p>
+                        </details>
+                        <details>
+                            <summary>Where is my data stored?</summary>
+                            <p>Your receipts and spending are stored only on your phone. Cheltu has no servers for your data and cannot see your receipts. We only use anonymous usage statistics and crash reports, without the content of your receipts. You are in full control.</p>
+                        </details>
+                        <details>
+                            <summary>What happens if I delete the app?</summary>
+                            <p>If you delete the app without a backup, the data is lost. With Cheltu Pro you can save a backup to iCloud and restore it whenever you reinstall.</p>
+                        </details>
+                        <details>
+                            <summary>What do I get with Cheltu Pro?</summary>
+                            <p>Cheltu Pro includes extended analytics (monthly and yearly), iCloud backup and data export. Weekly analytics and the monthly budget are free.</p>
+                        </details>
+                        <details>
+                            <summary>Does it work without internet?</summary>
+                            <p>Yes. Receipt scanning, the budget and the analytics work fully offline. Internet is only needed for looking up products by barcode and for iCloud backup.</p>
+                        </details>
+                        <details>
+                            <summary>How do I get my data back?</summary>
+                            <p>You can create a local backup right on your phone, with no subscription. With Cheltu Pro you also have iCloud backup. When you reinstall, restore from the backup and all your data comes back.</p>
+                        </details>
+                        <details>
+                            <summary>Can I export my scanned receipts?</summary>
+                            <p>Yes. With Cheltu Pro you can export scanned receipts as CSV or PDF, from Settings → Export Data for all receipts, or straight from an open receipt. You can share the files through AirDrop, Messages, WhatsApp, Notes or email, or copy, print and save them to Files.</p>
+                        </details>
+                    </div>
+                </section>
+
+                <section class="row" id="support">
+                    <div>
+                        <h2>Support</h2>
+                        <p>Have a question or a suggestion? Write to us.</p>
+                    </div>
+                    <div>
+                        <a class="mail" href="mailto:support@cheltu.ro">support@cheltu.ro</a>
+                        <p>We usually reply within 24 to 48 hours.</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <div class="legal">
+    <section class="privacy-policy" id="privacy">
+        <h2>Privacy Policy</h2>
+        <p class="updated">Last updated: November 2026</p>
+
+        <div class="terms-lang-toggle">
+            <button class="terms-lang-btn active" data-lang="ro" onclick="switchPrivacyLang('ro')">🇷🇴 Română</button>
+            <button class="terms-lang-btn" data-lang="en" onclick="switchPrivacyLang('en')">🇬🇧 English</button>
+            <button class="terms-lang-btn" data-lang="it" onclick="switchPrivacyLang('it')">🇮🇹 Italiano</button>
+        </div>
+
+        <!-- ROMANIAN -->
+        <div id="privacy-ro" class="terms-lang-content">
+            <div class="privacy-section">
+                <h3>Colectarea Datelor</h3>
+                <p>Colectăm doar datele necesare pentru serviciul de scanare a bonurilor. Datele bonurilor tale sunt stocate local pe dispozitiv și opțional sincronizate cu contul tău personal iCloud.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Utilizarea Datelor</h3>
+                <p>Datele bonurilor tale sunt utilizate exclusiv pentru funcționalitatea aplicației. Nu vindem, nu partajăm și nu transferăm datele tale personale către terți în scopuri de marketing.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Stocarea Datelor</h3>
+                <p>Toate datele bonurilor sunt stocate în siguranță pe dispozitivul tău și opțional în contul tău personal iCloud. Nu avem acces la datele tale.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Cameră și Fotografii</h3>
+                <p>Aplicația folosește camera pentru a scana bonuri și coduri de bare. Fotografiile sunt procesate pe dispozitiv și nu sunt încărcate pe niciun server. Poți salva opțional fotografiile scanate în biblioteca foto.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Procesare OCR (Recunoaștere Optică a Caracterelor)</h3>
+                <p>Recunoașterea textului de pe bonuri este realizată cu Apple Vision. Toată procesarea are loc local pe dispozitiv — nicio imagine sau text nu este trimis către servere externe.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Trimiterea unui bon către noi</h3>
+                <p>Dacă un bon a fost citit greșit, poți alege să ni-l trimiți din „Ceva citit greșit?”. Cheltu deschide un e-mail cu fotografia bonului, textul citit și detaliile găsite. Nimic nu este trimis până nu apeși Trimite, iar noi îl folosim doar pentru a îmbunătăți citirea bonurilor. Cheltu nu trimite niciodată bonuri singur. Pentru ștergerea unui e-mail trimis, scrie-ne la <a href="mailto:support@cheltu.ro" style="color: var(--green-dark);">support@cheltu.ro</a>.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Analiză și Raportare Erori</h3>
+                <p>Folosim Firebase Analytics și Firebase Crashlytics pentru a înțelege modul de utilizare al aplicației și pentru a remedia erorile. Aceste date sunt anonime și nu includ conținutul bonurilor sau informații financiare personale. <a href="https://policies.google.com/privacy" style="color: var(--green-dark);">Află mai multe despre practicile de confidențialitate Google</a>.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Servicii Terțe</h3>
+                <p>Aplicația utilizează următoarele servicii terțe:</p>
+                <ul>
+                    <li><strong>Firebase Analytics & Crashlytics</strong> — pentru analize anonimizate de utilizare și raportare de erori. Nu sunt colectate date personale identificabile.</li>
+                    <li><strong>Open Food Facts (openfoodfacts.org)</strong> — pentru căutarea produselor după cod de bare. Se transmite doar numărul codului de bare, fără date personale.</li>
+                </ul>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Achiziții în Aplicație</h3>
+                <p>Abonamentele sunt procesate prin App Store-ul Apple. Nu avem acces la informațiile tale de plată. Politica de confidențialitate Apple guvernează modul în care datele achizițiilor tale sunt gestionate.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>iCloud Backup (Pro)</h3>
+                <p>Funcția de backup iCloud, disponibilă în versiunea Pro, utilizează contul iCloud al utilizatorului pentru stocarea unei copii de siguranță. Datele sunt gestionate de Apple conform politicii de confidențialitate Apple și nu sunt accesibile dezvoltatorului.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Drepturile Tale</h3>
+                <p>Poți șterge toate datele tale oricând din Setări → Șterge Toate Datele. Deoarece datele sunt stocate local pe dispozitiv și în contul tău personal iCloud, ștergerea lor le elimină complet. Nu păstrăm nicio copie, cu excepția bonurilor pe care alegi să ni le trimiți prin e-mail.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Fără Conturi</h3>
+                <p>Cheltu nu necesită și nu oferă funcționalitate de creare a unui cont. Nu se colectează adrese de email, numere de telefon sau alte date de identificare. Dacă ne scrii, de exemplu ca să ne trimiți un bon, vedem adresa de pe care scrii.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Confidențialitatea Copiilor</h3>
+                <p>Această aplicație nu este destinată copiilor sub 13 ani. Nu colectăm cu bună știință informații personale de la copii.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Modificări ale Politicii</h3>
+                <p>Este posibil să actualizăm această politică de confidențialitate periodic. Modificările vor fi reflectate pe această pagină cu o dată actualizată.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Contact</h3>
+                <p>Dacă ai întrebări despre această politică de confidențialitate, contactează-ne la: <a href="mailto:support@cheltu.ro" style="color: var(--green-dark);">support@cheltu.ro</a></p>
+            </div>
+        </div>
+
+        <!-- ENGLISH -->
+        <div id="privacy-en" class="terms-lang-content" style="display: none;">
+            <div class="privacy-section">
+                <h3>Data Collection</h3>
+                <p>We only collect data necessary for the receipt scanning service. Your receipt data is stored locally on your device and optionally synced with your personal iCloud account.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Data Usage</h3>
+                <p>Your receipt data is used exclusively for app functionality. We do not sell, share, or transfer your personal data to third parties for marketing purposes.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Data Storage</h3>
+                <p>All receipt data is stored securely on your device and optionally in your personal iCloud account. We do not have access to your data.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Camera & Photos</h3>
+                <p>The app uses the camera to scan receipts and barcodes. Photos are processed on-device and are not uploaded to any server. You can optionally save scanned photos to your photo library.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>OCR Processing (Optical Character Recognition)</h3>
+                <p>Text recognition from receipts is performed using Apple Vision. All processing happens locally on your device — no images or text are sent to external servers.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Sending a Receipt to Us</h3>
+                <p>If a receipt was read wrong, you can choose to send it to us from "Something read wrong?". Cheltu opens an email with that receipt's photo, the text it read and the details it found. Nothing is sent until you press Send, and we use it only to improve receipt reading. Cheltu never sends receipts on its own. To have an email you sent deleted, write to us at <a href="mailto:support@cheltu.ro" style="color: var(--green-dark);">support@cheltu.ro</a>.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Analytics & Crash Reporting</h3>
+                <p>We use Firebase Analytics and Firebase Crashlytics to understand app usage and fix bugs. This data is anonymous and does not include receipt content or personal financial information. <a href="https://policies.google.com/privacy" style="color: var(--green-dark);">Learn more about Google's privacy practices</a>.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Third-Party Services</h3>
+                <p>The app uses the following third-party services:</p>
+                <ul>
+                    <li><strong>Firebase Analytics & Crashlytics</strong> — for anonymized usage analytics and crash reporting. No personally identifiable data is collected.</li>
+                    <li><strong>Open Food Facts (openfoodfacts.org)</strong> — for product lookup by barcode. Only the barcode number is transmitted, with no personal data.</li>
+                </ul>
+            </div>
+
+            <div class="privacy-section">
+                <h3>In-App Purchases</h3>
+                <p>Subscriptions are processed through the Apple App Store. We do not have access to your payment information. Apple's privacy policy governs how your purchase data is handled.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>iCloud Backup (Pro)</h3>
+                <p>The iCloud backup feature, available in the Pro version, uses the user's iCloud account for storing a backup copy. Data is managed by Apple in accordance with Apple's privacy policy and is not accessible to the developer.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Your Rights</h3>
+                <p>You can delete all your data at any time from Settings → Clear All Data. Since data is stored locally on your device and in your personal iCloud account, deleting it removes it completely. We do not retain any copies, except receipts you choose to email us.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>No Accounts</h3>
+                <p>Cheltu does not require or offer account creation functionality. No email addresses, phone numbers, or other identifying data is collected. If you email us, for example to send a receipt, we see the address you write from.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Children's Privacy</h3>
+                <p>This app is not intended for children under 13 years of age. We do not knowingly collect personal information from children.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Policy Changes</h3>
+                <p>We may update this privacy policy periodically. Changes will be reflected on this page with an updated date.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Contact</h3>
+                <p>If you have questions about this privacy policy, contact us at: <a href="mailto:support@cheltu.ro" style="color: var(--green-dark);">support@cheltu.ro</a></p>
+            </div>
+        </div>
+
+        <!-- ITALIAN -->
+        <div id="privacy-it" class="terms-lang-content" style="display: none;">
+            <div class="privacy-section">
+                <h3>Raccolta dei dati</h3>
+                <p>Raccogliamo solo i dati necessari per il servizio di scansione degli scontrini. I dati dei tuoi scontrini sono salvati localmente sul tuo dispositivo e, facoltativamente, sincronizzati con il tuo account iCloud personale.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Uso dei dati</h3>
+                <p>I dati dei tuoi scontrini sono usati esclusivamente per il funzionamento dell'app. Non vendiamo, condividiamo né trasferiamo i tuoi dati personali a terzi per scopi di marketing.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Conservazione dei dati</h3>
+                <p>Tutti i dati degli scontrini sono conservati in modo sicuro sul tuo dispositivo e, facoltativamente, nel tuo account iCloud personale. Non abbiamo accesso ai tuoi dati.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Fotocamera e foto</h3>
+                <p>L'app usa la fotocamera per scansionare scontrini e codici a barre. Le foto vengono elaborate sul dispositivo e non vengono caricate su alcun server. Puoi facoltativamente salvare le foto scansionate nella tua libreria.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Elaborazione OCR (riconoscimento ottico dei caratteri)</h3>
+                <p>Il riconoscimento del testo degli scontrini avviene tramite Apple Vision. Tutta l'elaborazione avviene localmente sul tuo dispositivo: nessuna immagine o testo viene inviato a server esterni.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Inviarci uno scontrino</h3>
+                <p>Se uno scontrino è stato letto male, puoi scegliere di inviarcelo da "Qualcosa letto male?". Cheltu apre un'email con la foto dello scontrino, il testo letto e i dettagli trovati. Non viene inviato nulla finché non premi Invia, e lo usiamo solo per migliorare la lettura degli scontrini. Cheltu non invia mai scontrini da solo. Per far cancellare un'email inviata, scrivici a <a href="mailto:support@cheltu.ro" style="color: var(--green-dark);">support@cheltu.ro</a>.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Analisi e segnalazione dei crash</h3>
+                <p>Usiamo Firebase Analytics e Firebase Crashlytics per capire come viene usata l'app e correggere gli errori. Questi dati sono anonimi e non includono il contenuto degli scontrini né informazioni finanziarie personali. <a href="https://policies.google.com/privacy" style="color: var(--green-dark);">Scopri di più sulle pratiche sulla privacy di Google</a>.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Servizi di terze parti</h3>
+                <p>L'app utilizza i seguenti servizi di terze parti:</p>
+                <ul>
+                    <li><strong>Firebase Analytics &amp; Crashlytics</strong>: analisi d'uso anonime e segnalazione dei crash. Non vengono raccolti dati personali identificabili.</li>
+                    <li><strong>Open Food Facts (openfoodfacts.org)</strong>: ricerca dei prodotti tramite codice a barre. Viene trasmesso solo il numero del codice a barre, senza dati personali.</li>
+                </ul>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Acquisti in-app</h3>
+                <p>Gli abbonamenti sono gestiti tramite l'App Store di Apple. Non abbiamo accesso ai tuoi dati di pagamento. La gestione dei dati di acquisto è regolata dall'informativa sulla privacy di Apple.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Backup iCloud (Pro)</h3>
+                <p>La funzione di backup iCloud, disponibile nella versione Pro, usa l'account iCloud dell'utente per conservare una copia di sicurezza. I dati sono gestiti da Apple secondo l'informativa sulla privacy di Apple e non sono accessibili allo sviluppatore.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>I tuoi diritti</h3>
+                <p>Puoi eliminare tutti i tuoi dati in qualsiasi momento da Impostazioni → Cancella tutti i dati. Poiché i dati sono salvati localmente sul dispositivo e nel tuo account iCloud personale, eliminandoli vengono rimossi completamente. Non ne conserviamo alcuna copia, tranne gli scontrini che scegli di inviarci via email.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Nessun account</h3>
+                <p>Cheltu non richiede né offre la creazione di un account. Non vengono raccolti indirizzi email, numeri di telefono o altri dati identificativi. Se ci scrivi, ad esempio per inviare uno scontrino, vediamo l'indirizzo da cui scrivi.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Privacy dei minori</h3>
+                <p>Questa app non è destinata ai minori di 13 anni. Non raccogliamo consapevolmente informazioni personali dai bambini.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Modifiche all'informativa</h3>
+                <p>Potremmo aggiornare periodicamente questa informativa sulla privacy. Le modifiche saranno riportate su questa pagina con la data aggiornata.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>Contatti</h3>
+                <p>Se hai domande su questa informativa sulla privacy, contattaci a: <a href="mailto:support@cheltu.ro" style="color: var(--green-dark);">support@cheltu.ro</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TERMS & CONDITIONS -->
+    <section class="privacy-policy" id="terms">
+        <h2>Terms &amp; Conditions</h2>
+        <p class="updated">Last updated: March 2026</p>
+
+        <div class="terms-lang-toggle">
+            <button class="terms-lang-btn active" data-lang="ro" onclick="switchTermsLang('ro')">🇷🇴 Română</button>
+            <button class="terms-lang-btn" data-lang="en" onclick="switchTermsLang('en')">🇬🇧 English</button>
+            <button class="terms-lang-btn" data-lang="it" onclick="switchTermsLang('it')">🇮🇹 Italiano</button>
+        </div>
+
+        <!-- ROMANIAN -->
+        <div id="terms-ro" class="terms-lang-content">
+            <div class="privacy-section">
+                <h3>1. Acceptarea Termenilor</h3>
+                <p>Prin descărcarea, instalarea sau utilizarea aplicației Cheltu („Aplicația"), accepți acești Termeni și Condiții. Dacă nu ești de acord cu acești termeni, te rugăm să nu utilizezi Aplicația.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>2. Descrierea Serviciului</h3>
+                <p>Cheltu este o aplicație de urmărire a cheltuielilor care permite scanarea bonurilor fiscale, gestionarea bugetului și analiza cheltuielilor. Aplicația procesează toate datele local pe dispozitivul tău și nu necesită crearea unui cont.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>3. Eligibilitate</h3>
+                <p>Trebuie să ai cel puțin 13 ani pentru a utiliza Aplicația. Prin utilizarea Aplicației, confirmi că îndeplinești această cerință de vârstă.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>4. Cheltu Pro: Abonamente cu Reînnoire Automată</h3>
+                <p>Cheltu oferă abonamente cu reînnoire automată prin intermediul App Store-ului Apple:</p>
+                <ul>
+                    <li><strong>Cheltu Pro, lunar</strong></li>
+                    <li><strong>Cheltu Pro, anual</strong></li>
+                </ul>
+                <p style="margin-top: 12px;">Prețul actualizat în moneda ta este afișat în App Store înainte de cumpărare.</p>
+                <p style="margin-top: 12px;">Ambele abonamente includ o perioadă de încercare gratuită de 7 zile. Perioada de încercare gratuită începe imediat la activare. La sfârșitul perioadei de încercare, abonamentul se convertește automat în abonament plătit, cu excepția cazului în care este anulat cu cel puțin 24 de ore înainte de expirarea perioadei de încercare.</p>
+                <p style="margin-top: 12px;">Abonamentele se reînnoiesc automat la sfârșitul fiecărei perioade, cu excepția cazului în care sunt anulate cu cel puțin 24 de ore înainte de finalul perioadei curente. Contul tău Apple va fi debitat pentru reînnoire în ultimele 24 de ore ale perioadei curente.</p>
+                <p style="margin-top: 12px;">Funcționalitățile Cheltu Pro includ: analize lunare și anuale, comparații între perioade, backup iCloud și export de date în format CSV și PDF.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>5. Gestionarea Abonamentelor</h3>
+                <p>Poți gestiona sau anula abonamentul în orice moment din Setările dispozitivului tău → Apple ID → Abonamente. Anularea intră în vigoare la sfârșitul perioadei de facturare curente. Porțiunile neutilizate ale perioadei de încercare gratuite se pierd la achiziționarea unui abonament.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>6. Versiunea Gratuită</h3>
+                <p>Versiunea gratuită a aplicației Cheltu include: scanarea nelimitată a bonurilor, buget lunar cu urmărire în timp real, analize săptămânale, widget pe ecranul principal și backup local pe telefon.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>7. Datele Utilizatorului</h3>
+                <p>Toate datele generate prin utilizarea Aplicației (bonuri scanate, bugete, categorii) sunt stocate local pe dispozitivul tău. Cheltu nu are acces la aceste date. Ești singurul responsabil pentru crearea de copii de siguranță ale datelor tale. Ștergerea aplicației fără un backup prealabil va duce la pierderea permanentă a datelor.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>8. Precizia OCR</h3>
+                <p>Funcția de scanare a bonurilor utilizează tehnologia de recunoaștere optică a caracterelor (OCR) pentru a extrage informații de pe bonurile fiscale. Deși ne străduim să oferim o precizie ridicată, nu garantăm că datele extrase sunt 100% corecte. Verifică întotdeauna informațiile extrase înainte de a te baza pe ele în decizii financiare.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>9. Proprietate Intelectuală</h3>
+                <p>Aplicația Cheltu, inclusiv designul, codul sursă, graficele și conținutul, este protejată de drepturile de autor și de proprietate intelectuală. Nu este permisă copierea, modificarea, distribuirea sau ingineria inversă a Aplicației.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>10. Limitarea Răspunderii</h3>
+                <p>Aplicația este furnizată „ca atare", fără garanții de niciun fel. Nu suntem responsabili pentru pierderi financiare, pierderi de date sau alte daune rezultate din utilizarea Aplicației. Cheltu nu oferă consiliere financiară — informațiile afișate sunt doar în scop informativ.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>11. Modificări ale Termenilor</h3>
+                <p>Ne rezervăm dreptul de a actualiza acești Termeni și Condiții. Modificările vor fi reflectate pe această pagină cu o dată actualizată. Continuarea utilizării Aplicației după orice modificare constituie acceptarea noilor termeni.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>12. Legislație Aplicabilă</h3>
+                <p>Acești termeni sunt guvernați de legislația României. Orice disputuri vor fi soluționate de instanțele competente din România.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>13. Contact</h3>
+                <p>Dacă ai întrebări despre acești Termeni și Condiții, contactează-ne la: <a href="mailto:support@cheltu.ro" style="color: var(--green-dark);">support@cheltu.ro</a></p>
+            </div>
+        </div>
+
+        <!-- ENGLISH -->
+        <div id="terms-en" class="terms-lang-content" style="display: none;">
+            <div class="privacy-section">
+                <h3>1. Acceptance of Terms</h3>
+                <p>By downloading, installing, or using the Cheltu application ("the App"), you agree to these Terms and Conditions. If you do not agree with these terms, please do not use the App.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>2. Description of Service</h3>
+                <p>Cheltu is an expense tracking application that allows you to scan receipts, manage your budget, and analyze your spending. The App processes all data locally on your device and does not require creating an account.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>3. Eligibility</h3>
+                <p>You must be at least 13 years old to use the App. By using the App, you confirm that you meet this age requirement.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>4. Cheltu Pro: Auto-Renewable Subscriptions</h3>
+                <p>Cheltu offers auto-renewable subscriptions through the Apple App Store:</p>
+                <ul>
+                    <li><strong>Cheltu Pro, monthly</strong></li>
+                    <li><strong>Cheltu Pro, yearly</strong></li>
+                </ul>
+                <p style="margin-top: 12px;">The current price in your currency is shown in the App Store before purchase.</p>
+                <p style="margin-top: 12px;">Both subscriptions include a 7-day free trial. The free trial begins immediately upon activation. At the end of the trial period, the subscription automatically converts to a paid subscription unless cancelled at least 24 hours before the trial period expires.</p>
+                <p style="margin-top: 12px;">Subscriptions automatically renew at the end of each period unless cancelled at least 24 hours before the end of the current period. Your Apple account will be charged for renewal within 24 hours prior to the end of the current period.</p>
+                <p style="margin-top: 12px;">Cheltu Pro features include: monthly and yearly analytics, period-over-period comparisons, iCloud backup, and data export in CSV and PDF formats.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>5. Managing Subscriptions</h3>
+                <p>You can manage or cancel your subscription at any time from your device Settings → Apple ID → Subscriptions. Cancellation takes effect at the end of the current billing period. Any unused portion of a free trial is forfeited upon purchasing a subscription.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>6. Free Version</h3>
+                <p>The free version of Cheltu includes: unlimited receipt scanning, monthly budget with real-time tracking, weekly analytics, home screen widget, and local backup on your device.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>7. User Data</h3>
+                <p>All data generated through the use of the App (scanned receipts, budgets, categories) is stored locally on your device. Cheltu does not have access to this data. You are solely responsible for backing up your data. Deleting the app without a prior backup will result in permanent data loss.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>8. OCR Accuracy</h3>
+                <p>The receipt scanning feature uses Optical Character Recognition (OCR) technology to extract information from receipts. While we strive to provide high accuracy, we do not guarantee that the extracted data is 100% correct. Always verify extracted information before relying on it for financial decisions.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>9. Intellectual Property</h3>
+                <p>The Cheltu application, including its design, source code, graphics, and content, is protected by copyright and intellectual property rights. Copying, modifying, distributing, or reverse engineering the App is not permitted.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>10. Limitation of Liability</h3>
+                <p>The App is provided "as is" without warranties of any kind. We are not responsible for financial losses, data loss, or other damages resulting from the use of the App. Cheltu does not provide financial advice — the information displayed is for informational purposes only.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>11. Changes to Terms</h3>
+                <p>We reserve the right to update these Terms and Conditions. Changes will be reflected on this page with an updated date. Continued use of the App after any changes constitutes acceptance of the new terms.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>12. Governing Law</h3>
+                <p>These terms are governed by the laws of Romania. Any disputes will be resolved by the competent courts in Romania.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>13. Contact</h3>
+                <p>If you have questions about these Terms and Conditions, contact us at: <a href="mailto:support@cheltu.ro" style="color: var(--green-dark);">support@cheltu.ro</a></p>
+            </div>
+        </div>
+
+        <!-- ITALIAN -->
+        <div id="terms-it" class="terms-lang-content" style="display: none;">
+            <div class="privacy-section">
+                <h3>1. Accettazione dei termini</h3>
+                <p>Scaricando, installando o usando l'applicazione Cheltu ("l'App"), accetti questi Termini e Condizioni. Se non sei d'accordo con questi termini, ti preghiamo di non usare l'App.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>2. Descrizione del servizio</h3>
+                <p>Cheltu è un'applicazione per il monitoraggio delle spese che permette di scansionare scontrini, gestire il budget e analizzare le spese. L'App elabora tutti i dati localmente sul tuo dispositivo e non richiede la creazione di un account.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>3. Requisiti di età</h3>
+                <p>Devi avere almeno 13 anni per usare l'App. Usando l'App, confermi di soddisfare questo requisito di età.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>4. Cheltu Pro: abbonamenti con rinnovo automatico</h3>
+                <p>Cheltu offre abbonamenti con rinnovo automatico tramite l'App Store di Apple:</p>
+                <ul>
+                    <li><strong>Cheltu Pro, mensile</strong></li>
+                    <li><strong>Cheltu Pro, annuale</strong></li>
+                </ul>
+                <p style="margin-top: 12px;">Il prezzo aggiornato nella tua valuta è mostrato nell'App Store prima dell'acquisto.</p>
+                <p style="margin-top: 12px;">Entrambi gli abbonamenti includono una prova gratuita di 7 giorni. La prova gratuita inizia subito all'attivazione. Al termine della prova, l'abbonamento si converte automaticamente in abbonamento a pagamento, salvo disdetta almeno 24 ore prima della scadenza della prova.</p>
+                <p style="margin-top: 12px;">Gli abbonamenti si rinnovano automaticamente alla fine di ogni periodo, salvo disdetta almeno 24 ore prima della fine del periodo corrente. L'addebito sul tuo account Apple avviene nelle 24 ore precedenti la fine del periodo corrente.</p>
+                <p style="margin-top: 12px;">Le funzionalità di Cheltu Pro includono: statistiche mensili e annuali, confronti tra periodi, backup iCloud ed esportazione dei dati in formato CSV e PDF.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>5. Gestione degli abbonamenti</h3>
+                <p>Puoi gestire o annullare l'abbonamento in qualsiasi momento da Impostazioni del dispositivo → Apple ID → Abbonamenti. L'annullamento ha effetto alla fine del periodo di fatturazione corrente. Le parti non utilizzate della prova gratuita si perdono al momento dell'acquisto di un abbonamento.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>6. Versione gratuita</h3>
+                <p>La versione gratuita di Cheltu include: scansione illimitata degli scontrini, budget mensile con monitoraggio in tempo reale, statistiche settimanali, widget nella schermata Home e backup locale sul dispositivo.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>7. Dati dell'utente</h3>
+                <p>Tutti i dati generati dall'uso dell'App (scontrini scansionati, budget, categorie) sono salvati localmente sul tuo dispositivo. Cheltu non ha accesso a questi dati. Sei l'unico responsabile del backup dei tuoi dati. Eliminare l'app senza un backup preventivo comporta la perdita permanente dei dati.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>8. Precisione dell'OCR</h3>
+                <p>La funzione di scansione usa la tecnologia di riconoscimento ottico dei caratteri (OCR) per estrarre le informazioni dagli scontrini. Pur impegnandoci a offrire un'elevata precisione, non garantiamo che i dati estratti siano corretti al 100%. Verifica sempre le informazioni estratte prima di basarti su di esse per decisioni finanziarie.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>9. Proprietà intellettuale</h3>
+                <p>L'applicazione Cheltu, inclusi design, codice sorgente, grafica e contenuti, è protetta da diritti d'autore e di proprietà intellettuale. Non sono consentite la copia, la modifica, la distribuzione o l'ingegneria inversa dell'App.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>10. Limitazione di responsabilità</h3>
+                <p>L'App è fornita "così com'è", senza garanzie di alcun tipo. Non siamo responsabili per perdite finanziarie, perdite di dati o altri danni derivanti dall'uso dell'App. Cheltu non fornisce consulenza finanziaria: le informazioni mostrate hanno solo scopo informativo.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>11. Modifiche ai termini</h3>
+                <p>Ci riserviamo il diritto di aggiornare questi Termini e Condizioni. Le modifiche saranno riportate su questa pagina con la data aggiornata. L'uso continuato dell'App dopo qualsiasi modifica costituisce accettazione dei nuovi termini.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>12. Legge applicabile</h3>
+                <p>Questi termini sono regolati dalla legge rumena. Eventuali controversie saranno risolte dai tribunali competenti in Romania.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3>13. Contatti</h3>
+                <p>Se hai domande su questi Termini e Condizioni, contattaci a: <a href="mailto:support@cheltu.ro" style="color: var(--green-dark);">support@cheltu.ro</a></p>
+            </div>
+        </div>
+    </section>
+    </div>
+
+    <footer>
+        <div class="wrap foot">
+            <p>&copy; 2026 Cheltu. All rights reserved.</p>
+            <nav aria-label="Footer">
+                <a href="#privacy">Privacy</a>
+                <a href="#terms">Terms</a>
+                <a href="mailto:support@cheltu.ro">support@cheltu.ro</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+    (function() {
+        var el = document.querySelector('.count[data-count]');
+        if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var target = parseInt(el.getAttribute('data-count'), 10), start = null, duration = 1600;
+        var fmt = function(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+        function step(ts) {
+            if (start === null) start = ts;
+            var p = Math.min((ts - start) / duration, 1);
+            var eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = fmt(Math.round(target * eased)) + (p === 1 ? '+' : '');
+            if (p < 1) requestAnimationFrame(step);
+        }
+        el.textContent = '0';
+        requestAnimationFrame(step);
+    })();
+    </script>
+    <script>
+    var LEGAL_LANGS = ['ro', 'en', 'it'];
+    function setLegalLang(section, lang) {
+        if (LEGAL_LANGS.indexOf(lang) === -1) return;
+        LEGAL_LANGS.forEach(function(l) {
+            var el = document.getElementById(section + '-' + l);
+            if (el) el.style.display = l === lang ? 'block' : 'none';
+        });
+        var btns = document.querySelectorAll('#' + section + ' .terms-lang-btn');
+        btns.forEach(function(btn) {
+            btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+    }
+    function switchTermsLang(lang) { setLegalLang('terms', lang); }
+    function switchPrivacyLang(lang) { setLegalLang('privacy', lang); }
+
+    // The app links here with ?lang=ro|en|it (#privacy / #terms) so the legal
+    // pages open in the app's language. Default on this page is English.
+    (function() {
+        var lang = new URLSearchParams(window.location.search).get('lang') || 'en';
+        if (lang && LEGAL_LANGS.indexOf(lang) !== -1) {
+            setLegalLang('privacy', lang);
+            setLegalLang('terms', lang);
+        }
+    })();
+
+    // The release-notes loader inserts content above the legal sections after
+    // the browser has already scrolled to the hash, so the viewport ends up
+    // mid-section. Re-align once late layout has settled.
+    function realignHash() {
+        var hash = window.location.hash;
+        if (hash !== '#privacy' && hash !== '#terms') return;
+        var el = document.querySelector(hash);
+        if (el) el.scrollIntoView();
+    }
+    window.addEventListener('load', function() {
+        realignHash();
+        setTimeout(realignHash, 700);
+    });
+    </script>
+    <!-- Auto-load the latest release notes from the App Store (so the newest "Noutăți" entry never needs manual editing) -->
+    <script>
+    (async function loadLatestRelease() {
+        try {
+            const APP_ID = "6760303155";
+            const res = await fetch(`https://itunes.apple.com/lookup?id=${APP_ID}&country=ro&lang=en_us&t=${Date.now()}`);
+            const app = (await res.json()).results[0];
+            if (!app || !app.releaseNotes) return;
+
+            const section = document.querySelector("#whats-new");
+            if (!section) return;
+
+            // Don't duplicate a version that's already hardcoded in the static history.
+            const existing = [...section.querySelectorAll(".update-version")]
+                .some(el => el.textContent.trim().replace(/^v/i, "") === app.version);
+            if (existing) return;
+
+            let date = new Date(app.currentVersionReleaseDate)
+                .toLocaleDateString("en-US", { month: "long", year: "numeric" });
+            date = date.charAt(0).toUpperCase() + date.slice(1);
+
+            const notes = app.releaseNotes
+                .split("\n")
+                .map(l => l.replace(/^[-•]\s*/, "").trim())
+                .filter(Boolean);
+
+            const item = document.createElement("div");
+            item.className = "update-item";
+            item.setAttribute("data-auto", "appstore");
+            const header = document.createElement("div");
+            header.className = "update-header";
+            const ver = document.createElement("span");
+            ver.className = "update-version";
+            ver.textContent = "v" + app.version;
+            const dt = document.createElement("span");
+            dt.className = "update-date";
+            dt.textContent = date;
+            header.append(ver, dt);
+            const ul = document.createElement("ul");
+            notes.forEach(n => {
+                const li = document.createElement("li");
+                li.textContent = n; // textContent avoids any HTML injection from store notes
+                ul.appendChild(li);
+            });
+            item.append(header, ul);
+
+            // Insert above the static history (right after the intro paragraph).
+            const intro = section.querySelector("p");
+            if (intro) intro.after(item); else section.appendChild(item);
+            if (typeof realignHash === "function") realignHash();
+        } catch (e) {
+            // Fail silently — the static entries remain as a fallback.
+        } finally {
+            // Keep the section bounded: only show the most recent N releases.
+            // Set MAX_VISIBLE to 1 to show just the latest release.
+            const MAX_VISIBLE = 1;
+            const section = document.querySelector("#whats-new");
+            if (section) {
+                section.querySelectorAll(".update-item")
+                    .forEach((el, i) => { el.style.display = i < MAX_VISIBLE ? "" : "none"; });
+            }
+        }
+    })();
+    </script>
+    <!-- Cloudflare Web Analytics — cookieless, privacy-first -->
+    <script>
+        (function () {
+            var frame = document.getElementById('heroAnim');
+            if (!frame || !('IntersectionObserver' in window)) return;
+            new IntersectionObserver(function (entries) {
+                var msg = { cheltuHero: entries[0].isIntersecting ? 'play' : 'pause' };
+                if (frame.contentWindow) frame.contentWindow.postMessage(msg, '*');
+            }, { threshold: 0.05 }).observe(frame);
+        })();
+    </script>
+
+    <script defer src='https://static.cloudflareinsights.com/beacon.min.js'
+            data-cf-beacon='{"token": "47d68d8b98ce4c66b4be34bbd58e87f0"}'></script>
+    <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

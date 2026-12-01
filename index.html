@@ -12,6 +12,9 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://cheltu.ro/">
     <link rel="canonical" href="https://cheltu.ro/">
+    <link rel="alternate" hreflang="ro" href="https://cheltu.ro/">
+    <link rel="alternate" hreflang="en" href="https://cheltu.ro/en/">
+    <link rel="alternate" hreflang="x-default" href="https://cheltu.ro/">
     <meta property="og:site_name" content="Cheltu">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Cheltu: scanează bonuri, urmărește cheltuieli">
@@ -88,6 +91,8 @@
         .nav-links .get {
             color: var(--slip); background: var(--ink); padding: 9px 18px; border-radius: 10px; font-weight: 600;
         }
+        .nav-links .lang { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; border: 1px solid var(--rule); border-radius: 8px; padding: 5px 9px; }
+        .nav-links .lang:hover { border-color: var(--ink-soft); }
         .nav-links .get:hover { color: var(--slip); background: var(--mint-deep); }
 
         /* ---------- hero ---------- */
@@ -344,7 +349,8 @@
             .slides { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 620px; }
             .demo { max-width: 560px; }
             .row { grid-template-columns: 1fr; gap: 24px; padding: 44px 0; }
-            .nav-links a:not(.get) { display: none; }
+            .nav-links a:not(.get):not(.lang) { display: none; }
+            .nav-links { gap: 14px; }
         }
         @media (max-width: 760px) {
             body { font-size: 16px; }
@@ -392,6 +398,7 @@
                 <a href="#whats-new">Noutăți</a>
                 <a href="#faq">Întrebări</a>
                 <a href="#support">Suport</a>
+                <a class="lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>
                 <a class="get" href="https://apps.apple.com/app/apple-store/id6760303155?pt=128636964&amp;ct=web-cheltu-ro&amp;mt=8">Descarcă</a>
             </nav>
         </div>

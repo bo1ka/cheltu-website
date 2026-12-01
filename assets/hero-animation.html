@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cheltu: scanezi, salvezi, analizezi</title>
+<title>Cheltu: scanezi, salvezi, analizezi, exporți</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -106,16 +106,68 @@ body{font-family:-apple-system,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto
 .pill{position:absolute;display:flex;align-items:center;gap:10px;background:#0c110f;border:1px solid rgba(255,255,255,.18);color:#fff;font-weight:600;font-size:21px;padding:12px 22px 12px 20px;border-radius:28px;box-shadow:0 12px 28px rgba(0,0,0,.5);white-space:nowrap;z-index:50;height:54px;margin-top:-27px}
 #proTag{position:absolute;left:566px;top:448px;z-index:50;background:#35c79d;color:#06261b;font-weight:700;font-size:15px;padding:6px 12px;border-radius:14px;white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.4)}
 .pill em{font-style:normal;color:#5fe0b8;font-weight:700}
+.rt{position:absolute;inset:0;overflow:hidden;color:#fff;font-family:"Inter",-apple-system,system-ui,sans-serif}
+.rt-bars{position:absolute;left:12px;right:12px;top:55px;display:flex;gap:3px}
+.rt-bars i{flex:1;height:2.4px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden;display:block}
+.rt-bars i b{display:block;height:100%;width:0;background:#fff}
+.rt-bars i.on b{width:100%}
+.rt-top{position:absolute;left:12px;right:16px;top:66px;display:flex;justify-content:space-between;font-weight:600;font-size:10.5px;color:rgba(255,255,255,.85)}
+.rt-top b{font-size:13px;font-weight:500}
+.rt-c{position:absolute;left:18px;right:18px;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.rt-k{font-size:9px;letter-spacing:2.6px;font-weight:700;color:rgba(255,255,255,.62);margin-bottom:14px}
+.rt-big{font-size:38px;font-weight:800;line-height:1.05;letter-spacing:-.5px}
+.rt-sub{font-size:12.5px;color:rgba(255,255,255,.82);margin-top:14px;line-height:1.35}
+.fan{position:absolute;left:222px;top:142px;width:356px;height:741px;border-radius:61px;padding:4px;background:linear-gradient(135deg,#b9c0bd 0%,#5d6462 18%,#2c302f 45%,#6f7674 72%,#c9cfcc 100%);box-shadow:0 40px 80px rgba(0,0,0,.55);will-change:transform,opacity;visibility:hidden}
+.fan .fb{width:100%;height:100%;border-radius:57px;background:#050606;padding:9px}
+.fan .fs{position:relative;width:330px;height:715px;border-radius:48px;overflow:hidden;background:#000}
+#exp{background:#f2f2f7;color:#111;font-family:"Inter",-apple-system,system-ui,sans-serif}
+#exp .ex-cb{position:absolute;left:14px;top:46px;width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #e2e2e6,0 2px 6px rgba(0,0,0,.06);display:grid;place-items:center}
+#exp .ex-title{position:absolute;left:0;right:0;top:56px;text-align:center;font-weight:700;font-size:13.5px}
+#exp .ex-h{position:absolute;left:30px;font-size:11px;font-weight:600;color:#8e8e93}
+#exp .ex-card{position:absolute;left:15px;right:15px;background:#fff;border-radius:22px}
+#exp .ex-row{display:flex;justify-content:space-between;align-items:center;padding:0 15px;height:47px;font-size:12px}
+#exp .ex-chip{background:#eeeef0;border-radius:13px;padding:6px 10px;font-size:11.5px}
+#exp .ex-note{position:absolute;left:30px;right:24px;font-size:8.6px;color:#8e8e93}
+#exp .ex-sr{display:flex;align-items:center;gap:8px;padding:0 15px;height:21px;font-size:11.5px}
+#exp .ex-sr .ex-v{margin-left:auto;color:#8e8e93}
+#exp .ex-btn{position:absolute;left:15px;right:15px;top:455px;height:38px;border-radius:19px;background:#fff;color:#3aa883;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;gap:12px}
+#exp .ex-t{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:7.6px;font-weight:500;border-radius:20px;padding:5px 0}
+#exp .ex-rv{will-change:transform,opacity}
+#proTag2{position:absolute;left:566px;top:584px;z-index:50;background:#35c79d;color:#06261b;font-weight:700;font-size:15px;padding:6px 12px;border-radius:14px;white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+.fan .fs:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.18)}
 </style>
 </head>
 <body>
 <div id="stage">
  <div id="world">
   <div id="paper"></div>
+  <div class="fan" id="fanL"><div class="fb"><div class="fs"><div class="island"></div><div class="rt" style="background:linear-gradient(#190e2e,#56288c)"><div class="rt-bars"><i class="on"><b></b></i><i class="on"><b></b></i><i class="on"><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="rt-top"><span>Noiembrie</span><b>✕</b></div><div class="rt-c"><div class="rt-k">CATEGORIA LUNII</div><svg width="46" height="40" viewBox="0 0 24 20" fill="#ecebf3" style="margin-bottom:12px"><path d="M0 1.2C0 .5.5 0 1.2 0h2c.6 0 1.1.4 1.2 1l.3 1.6H22c.7 0 1.2.7 1 1.3l-1.6 6.4c-.2.6-.7 1-1.3 1H7.4l.3 1.6h11.9a1.2 1.2 0 010 2.4H6.6c-.6 0-1.1-.4-1.2-1L2.6 2.4H1.2C.5 2.4 0 1.9 0 1.2z"/><circle cx="8.5" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg><div class="rt-big">Cumpărături</div><div class="rt-sub">48% din tot ce ai cheltuit</div></div></div></div></div></div>
+  <div class="fan" id="fanR"><div class="fb"><div class="fs"><div class="island"></div><div class="rt" style="background:linear-gradient(#2a1705,#8a520e)"><div class="rt-bars"><i class="on"><b></b></i><i class="on"><b></b></i><i class="on"><b></b></i><i class="on"><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="rt-top"><span>Noiembrie</span><b>✕</b></div><div class="rt-c"><div class="rt-k">RITUALUL TĂU</div><div class="rt-big">Kaufland</div><div class="rt-sub">7 vizite, cam la 4 zile</div></div></div></div></div></div>
   <div id="phone">
    <div class="edge sh" style="transform:translateZ(-14px)"></div><div class="edge" style="transform:translateZ(-12px)"></div><div class="edge" style="transform:translateZ(-10px)"></div><div class="edge" style="transform:translateZ(-8px)"></div><div class="edge" style="transform:translateZ(-6px)"></div><div class="edge" style="transform:translateZ(-4px)"></div><div class="edge" style="transform:translateZ(-2px)"></div><div class="edge" style="transform:translateZ(0px)"></div><div class="edge" style="transform:translateZ(2px)"></div><div class="edge" style="transform:translateZ(4px)"></div><div class="edge" style="transform:translateZ(6px)"></div><div class="edge" style="transform:translateZ(8px)"></div><div class="edge" style="transform:translateZ(10px)"></div><div class="edge" style="transform:translateZ(12px)"></div><div class="edge" style="transform:translateZ(14px)"></div><div class="btn" style="left:-3px;top:150px;height:26px"></div><div class="btn" style="left:-3px;top:200px;height:50px"></div><div class="btn" style="left:-3px;top:262px;height:50px"></div><div class="btn" style="right:-3px;top:230px;height:84px"></div><div class="face back"><div class="cambump"><i class="clens" style="left:14px;top:14px"></i><i class="clens" style="left:14px;top:88px"></i><i class="clens" style="left:88px;top:51px"></i><b class="cflash" style="left:111px;top:19px"></b><b class="clidar" style="left:111px;top:129px"></b><b class="cmic" style="left:80px;top:31px"></b></div></div>
    <div class="face front"><div class="bezel"><div id="screen"><div class="glare"></div>
     <div class="island"></div>
+
+    <div class="sc" id="exp">
+<div class="sb"><span>9:41</span><span class="sbi"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx=".8"/><rect x="4.6" y="5" width="3" height="6" rx=".8"/><rect x="9.2" y="2.6" width="3" height="8.4" rx=".8"/><rect x="13.8" y="0" width="3" height="11" rx=".8"/></svg><svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M1.2 3.9a9 9 0 0 1 12.6 0"/><path d="M3.7 6.4a5.4 5.4 0 0 1 7.6 0"/><circle cx="7.5" cy="9.2" r=".9" fill="currentColor" stroke="none"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".6" y=".6" width="21" height="10.8" rx="3.2" stroke="currentColor" stroke-opacity=".45" stroke-width="1.1"/><rect x="2.1" y="2.1" width="16" height="7.8" rx="1.9" fill="currentColor"/><path d="M23 4v4" stroke="currentColor" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>
+<div class="ex-cb"><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2L2 8l6 6"/></svg></div>
+<div class="ex-title">Export date</div>
+<div class="ex-h" style="top:94px">Interval de date</div>
+<div class="ex-card" style="top:114px"><div class="ex-row"><span>De la</span><span class="ex-chip">1 nov. 2026</span></div><div style="height:1px;background:#e5e5ea;margin:0 15px"></div><div class="ex-row"><span>Până la</span><span class="ex-chip">30 nov. 2026</span></div></div>
+<div class="ex-h" style="top:232px">Monedă</div>
+<div class="ex-card" style="top:252px"><div class="ex-row" style="height:38px"><span>Monedă</span><span style="color:#3aa883">Toate monedele <svg width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="#3aa883" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-left:3px"><path d="M1 4.5L4 1.5l3 3M1 7.5l3 3 3-3"/></svg></span></div></div>
+<div class="ex-note" style="top:297px">Sumele nu sunt niciodată convertite dintr-o monedă în alta.</div>
+<div class="ex-h" style="top:320px">Rezumat export</div>
+<div class="ex-card" style="top:340px;padding:12px 0">
+ <div class="ex-sr"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M1.5 0h6l4 4v8.5a1.5 1.5 0 0 1-1.5 1.5h-8.5A1.5 1.5 0 0 1 0 12.5V1.5A1.5 1.5 0 0 1 1.5 0z" fill="#3478f6"/><path d="M3 7h6M3 9.5h6" stroke="#fff" stroke-width="1"/></svg><span style="font-weight:500">Bonuri în interval</span><span class="ex-v" id="excnt">42</span></div>
+ <div class="ex-sr"><svg width="14" height="11" viewBox="0 0 14 11"><rect width="14" height="11" rx="2" fill="#5cc463"/><rect y="3" width="14" height="2" fill="#fff" opacity=".85"/><rect x="2" y="7" width="2.5" height="1.5" fill="#fff"/></svg><span style="font-weight:500">Total (RON)</span><span class="ex-v" id="extot">2.730,20 RON</span></div>
+</div>
+<div class="ex-btn" id="exbtn"><svg width="15" height="17" viewBox="0 0 15 17" fill="none" stroke="#3aa883" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 1v10M4 4.3L7.5 1 11 4.3"/><path d="M4.5 7H2.5v8.5h10V7h-2"/></svg><span id="exlab">Exportă 42 de bonuri</span></div>
+<div class="ex-note" style="top:502px">Exportă bonurile ca CSV (foaie de calcul) sau PDF (cu imagini)</div>
+<div class="tabbar" data-tab="4"></div>
+</div>
+
+    <div class="rt sc" id="retro" style="background:linear-gradient(#0b1d16,#0f6a3d)"><div class="rt-bars"><i class="on"><b></b></i><i><b id="rtbar"></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="rt-top"><span>Noiembrie</span><b>✕</b></div><div class="rt-c"><div class="rt-k">TOTAL CHELTUIT</div><div class="rt-big"><span id="rtamt">2.730,20</span><br>RON</div><div class="rt-sub" id="rtsub">Cu 12% mai puțin decât luna trecută</div></div></div>
 
     <div class="sc lt" id="ana">
      <div style="position:absolute;left:0;right:0;top:0;height:170px;background:#eeeef3;z-index:4"></div>
@@ -197,10 +249,11 @@ body{font-family:-apple-system,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto
  <svg id="pl" viewBox="0 0 800 1024" style="position:absolute;inset:0;z-index:49;pointer-events:none"></svg>
  <div id="pills"></div>
  <div id="proTag">Lună și An: Cheltu Pro</div>
+ <div id="proTag2">Cheltu Pro · 7 zile gratuit</div>
 </div>
 
 <script>
-const DUR=31.5,$=id=>document.getElementById(id);
+const DUR=40.5,$=id=>document.getElementById(id);
 const cl=x=>Math.max(0,Math.min(1,x)),p=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,k)=>a+(b-a)*k;
 const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,out=x=>1-Math.pow(1-x,3);
 const back=x=>{const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
@@ -270,30 +323,51 @@ const dots=[...document.querySelectorAll('.dot')];let lastAct=-1;
 const rows=[...document.querySelectorAll('.rr')],spl=[...document.querySelectorAll('#logo .ln i')],SW=[50,35,60,55,40];
 
 const K={
- ry:[[0,-35],[1.4,0],[2.4,0],[3.6,-20],[4.2,-20],[5.2,0],[7.4,0],[8.5,-360],[11,-360],[12,-346],[12.8,-346],[13.6,-360],[16.5,-360],[18,-755]],
- rx:[[0,6],[1.4,0],[2.4,0],[3.6,10],[5.2,0],[11,0],[12,4],[13.6,0],[16.5,0],[18,6]],
- s:[[0,1.12],[1.6,1],[2.4,1],[3.6,.8],[4.2,.8],[5.2,1],[5.7,1],[6.3,1.2],[7.3,1.2],[8,.88],[8.6,1],[11,1],[12,.95],[12.8,.95],[13.6,1.15],[16.4,1.15],[17.2,.9],[18,1.12]],
- x:[[0,0],[2.4,0],[3.6,150],[4.2,150],[5.2,0],[5.35,0],[5.85,-80],[7.3,-80],[7.9,0],[8.35,0],[8.85,-80],[10.95,-80],[11.6,80],[12.8,80],[13.5,-80],[16.6,-80],[17.2,0],[18,0]],
- y:[[0,0],[12.8,0],[13.6,30],[16.4,30],[17.2,0],[18,0]]
+ ry:[[0,-35],[1.4,0],[2.4,0],[3.6,-20],[4.2,-20],[5.2,0],[7.4,0],[8.5,-360],[11,-360],[12,-346],[12.8,-346],[13.6,-360],[25.5,-360],[27,-755]],
+ rx:[[0,6],[1.4,0],[2.4,0],[3.6,10],[5.2,0],[11,0],[12,4],[13.6,0],[25.5,0],[27,6]],
+ s:[[0,1.12],[1.6,1],[2.4,1],[3.6,.8],[4.2,.8],[5.2,1],[5.7,1],[6.3,1.2],[7.3,1.2],[8,.88],[8.6,1],[11,1],[12,.95],[12.8,.95],[13.6,1.15],[16.4,1.15],[17.2,.92],[21.45,.92],[22.1,1.12],[24.9,1.12],[25.5,.9],[26.2,.9],[27,1.12]],
+ x:[[0,0],[2.4,0],[3.6,150],[4.2,150],[5.2,0],[5.35,0],[5.85,-80],[7.3,-80],[7.9,0],[8.35,0],[8.85,-80],[10.95,-80],[11.6,80],[12.8,80],[13.5,-80],[16.6,-80],[17.2,0],[21.45,0],[22.1,-80],[24.9,-80],[25.5,0],[27,0]],
+ y:[[0,0],[12.8,0],[13.6,30],[16.4,30],[17.2,0],[21.45,0],[22.1,20],[24.9,20],[25.5,0],[27,0]]
 };
-const CUR=[{a:4.4,b:5.1,f:[255,500],to:[165,650],tap:5.2,e:5.6},{a:9.4,b:10.1,f:[250,470],to:[165,661],tap:10.2,e:10.6},{a:12.2,b:12.8,f:[110,470],to:[225,676],tap:12.9,e:13.25}];
+const CUR=[{a:23.0,b:23.55,f:[240,600],to:[165,474],tap:23.65,e:24.05},{a:4.4,b:5.1,f:[255,500],to:[165,650],tap:5.2,e:5.6},{a:9.4,b:10.1,f:[250,470],to:[165,661],tap:10.2,e:10.6},{a:12.2,b:12.8,f:[110,470],to:[225,676],tap:12.9,e:13.25}];
 const CUR2=[{a:2.2,b:2.7,f:[205,330],to:[165,109],tap:2.8,e:3.2},{a:4,b:4.5,f:[165,300],to:[266,109],tap:4.6,e:5}];
-const PILLS=[['<em>1</em> Scanezi bonul',3.3,4.45,'l',250,212,292,300],['<em>2</em> Citit pe telefon',6,7.55,'r',556,330,448,416],['<em>3</em> Salvezi',8.85,10.9,'r',556,735,445,816],['<em>4</em> Buget la zi',11.6,12.75,'l',236,182,347,256],['<em>5</em> Vezi analizele',13.9,16.6,'r',552,410,481,496]];
-PILLS.forEach((P,i)=>{$('pills').insertAdjacentHTML('beforeend',`<div class="pill" id="pp${i}" style="top:${P[5]}px;${P[3]=='r'?'left:'+P[4]:'right:'+(800-P[4])}px">${P[0]}</div>`);
+const PILLS=[['<em>1</em> Scanezi bonul',3.3,4.45,'l',250,212,292,300],['<em>2</em> Citit pe telefon',6,7.55,'r',556,330,448,416],['<em>3</em> Salvezi',8.85,10.9,'r',556,735,445,816],['<em>4</em> Buget la zi',11.6,12.75,'l',236,182,347,256],['<em>5</em> Vezi analizele',13.9,16.6,'r',552,410,481,496],['<em>6</em> Retrospectiva lunii',17.75,20.95,'c',400,110,400,171],['<em>7</em> Gata de decont',22.25,24.9,'r',556,540,500,540]];
+PILLS.forEach((P,i)=>{$('pills').insertAdjacentHTML('beforeend',`<div class="pill" id="pp${i}" style="top:${P[5]}px;${P[3]=='c'?'left:'+P[4]+'px;margin-left:-140px;width:280px;justify-content:center':P[3]=='r'?'left:'+P[4]+'px':'right:'+(800-P[4])+'px'}">${P[0]}</div>`);
  $('pl').insertAdjacentHTML('beforeend',`<g id="pg${i}"><path id="pln${i}" d="M${P[6]} ${P[7]}L${P[4]} ${P[5]}" stroke="rgba(255,255,255,.8)" stroke-width="1.8" pathLength="1" stroke-dasharray="1"/><circle cx="${P[6]}" cy="${P[7]}" r="6.5" fill="#0c110f" stroke="#fff" stroke-width="2.2"/></g>`)});
-const el={};['phone','paper','splash','cam','res','home','ana','logo','sptext','badge','chk','hints','ctop','shutter','reading','brk','beam','flash','camrec','rtot','save','rscroll','ascroll','aplab','pgw','pgm','pgy','ln','plot','bub','bday','bname','bamt','bcnt','bud','pct','bbar','left','wtot','wcnt','wavg','today','newrec','cur'].forEach(i=>el[i]=$(i));
+const el={};['exp','exbtn','excnt','extot','exlab','retro','fanL','fanR','rtbar','rtamt','phone','paper','splash','cam','res','home','ana','logo','sptext','badge','chk','hints','ctop','shutter','reading','brk','beam','flash','camrec','rtot','save','rscroll','ascroll','aplab','pgw','pgm','pgy','ln','plot','bub','bday','bname','bamt','bcnt','bud','pct','bbar','left','wtot','wcnt','wavg','today','newrec','cur'].forEach(i=>el[i]=$(i));
 
 const RS=Math.max(0,$('rscroll').offsetHeight-(715-92-88));
 const HOLDS=[[4.15,1],[7.29,.8],[9.4,1.1],[12.15,1.2],[14.6,3],[16.3,6.4]];
+const exRows=[...document.querySelectorAll('#exp .ex-h,#exp .ex-card,#exp .ex-note,#exp .ex-btn')];
+function expo(t){
+ exRows.forEach((e,i)=>{const k=out(p(t,21.6+i*.05,21.95+i*.05));e.style.opacity=k;e.style.translate=`0 ${10*(1-k)}px`});
+ const c=out(p(t,21.9,22.6));el.excnt.textContent=Math.round(42*c);el.extot.textContent=fmt(2730.2*c)+' RON';
+ el.exbtn.style.scale=String(1-.06*bump(p(t,23.55,23.9)));
+ const on=t>=23.7&&t<24.95;el.exbtn.style.background=on?'#3aa883':'#fff';el.exbtn.style.color=on?'#fff':'#3aa883';
+ el.exlab.textContent=on?'Se pregătește exportul…':'Exportă 42 de bonuri';
+}
+function retro(t){
+ el.rtamt.textContent=fmt(2730.2*out(p(t,17.15,17.85)));
+ el.rtbar.style.width=(100*p(t,17.05,21.45))+'%';
+ const o=back(p(t,17.45,18.15)),c=io(p(t,20.95,21.45)),k=Math.max(0,Math.min(1.08,o))*(1-c);
+ const sc=tr(K.s,t),px=tr(K.x,t),py=tr(K.y,t);
+ [[el.fanL,-1],[el.fanR,1]].forEach(([e,d])=>{
+  vis(e,(p(t,17.4,17.55))*(1-p(t,21.35,21.45)));
+  e.style.transform=`translate(${px+d*182*k}px,${py+34*k}px) rotate(${d*8*k}deg) scale(${sc*(.98-.11*Math.min(1,k))})`});
+}
 function render(T){let t=T;const loc={};for(const[h,d]of HOLDS){loc[h]=t-h;if(t>h)t=t<h+d?h:t-d}
  const dd=loc[14.6],ee=loc[16.3];
  el.rscroll.style.transform=`translateY(${-RS*io(p(loc[9.4],.1,1.05))}px)`;
  el.phone.style.transform=`translate(${tr(K.x,t)}px,${tr(K.y,t)}px) scale(${tr(K.s,t)}) rotateX(${tr(K.rx,t)}deg) rotateY(${tr(K.ry,t)}deg)`;
- vis(el.splash,t>=17.25?1:1-p(t,2.2,2.5));
+ vis(el.splash,t>=26.25?1:1-p(t,2.2,2.5));
  vis(el.cam,t>=2.1&&t<7.95?1:0);
  vis(el.res,t>=7.95?1-p(t,11,11.3):0);
  vis(el.home,p(t,11,11.3)*(1-p(t,12.95,13.2)));
- vis(el.ana,t<17.25?p(t,12.95,13.2):0);
+ vis(el.ana,p(t,12.95,13.2)*(1-p(t,16.85,17.1)));
+ vis(el.retro,p(t,16.85,17.1)*(1-p(t,21.5,21.75)));
+ vis(el.exp,t<26.25?p(t,21.5,21.75):0);
+ expo(t);
+ retro(t);
  const q=t<3?t:-1;
  el.logo.style.transform=`scale(${.5+.5*back(p(q,0,.6))})`;el.logo.style.opacity=p(q,0,.3);
  spl.forEach((e,i)=>e.style.width=SW[i]*out(p(q,.4+i*.12,.65+i*.12))+'px');
@@ -341,8 +415,9 @@ function render(T){let t=T;const loc={};for(const[h,d]of HOLDS){loc[h]=t-h;if(t>
  el.cur.style.opacity=co;
  PILLS.forEach((P,i)=>{const a=P[1],b=P[2],off=1-p(t,b-.25,b),o=p(t,a,a+.2)*off,k=out(p(t,a+.2,a+.5));
   vis($('pg'+i),o);$('pln'+i).style.strokeDashoffset=1-out(p(t,a+.05,a+.35));
-  const e=$('pp'+i);vis(e,k*off);e.style.transform=`translateX(${(P[3]=='r'?-10:10)*(1-k)}px)`});
+  const e=$('pp'+i);vis(e,k*off);e.style.transform=P[3]=='c'?`translateY(${10*(1-k)}px)`:`translateX(${(P[3]=='r'?-10:10)*(1-k)}px)`});
  vis($('proTag'),p(ee,2.85,3.1)*(1-p(t,16.35,16.6)));
+ vis($('proTag2'),p(t,22.6,22.9)*(1-p(t,24.65,24.9)));$('proTag2').style.transform=`translateY(${8*(1-out(p(t,22.6,22.95)))}px)`;
 }
 
 const stage=$('stage');

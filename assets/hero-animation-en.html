@@ -130,9 +130,42 @@ body{font-family:-apple-system,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto
 #exp .ex-note{position:absolute;left:30px;right:24px;font-size:8.6px;color:#8e8e93}
 #exp .ex-sr{display:flex;align-items:center;gap:8px;padding:0 15px;height:21px;font-size:11.5px}
 #exp .ex-sr .ex-v{margin-left:auto;color:#8e8e93}
-#exp .ex-btn{position:absolute;left:15px;right:15px;top:455px;height:38px;border-radius:19px;background:#fff;color:#3aa883;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;gap:12px}
+#exp .ex-btn{position:absolute;left:15px;right:15px;top:476px;height:38px;border-radius:19px;background:#fff;color:#3aa883;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;gap:12px}
 #exp .ex-t{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:7.6px;font-weight:500;border-radius:20px;padding:5px 0}
 #exp .ex-rv{will-change:transform,opacity}
+#ded .dband{position:absolute;left:0;right:0;top:0;height:88px;background:#eeeef3;z-index:4}
+#ded .dcb{position:absolute;left:14px;top:44px;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #e2e2e6;display:grid;place-items:center;z-index:5}
+#ded .dgrp{position:absolute;right:14px;top:44px;height:36px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px #e2e2e6;display:flex;align-items:center;gap:11px;padding:0 10px;z-index:5}
+#ded .dgrp svg{width:15px;height:15px}
+#ded .nav{font-size:14px}
+#ded .dcard{background:#fff;border-radius:20px;padding:8px 14px;margin-top:12px}
+#dhead{display:flex;align-items:center;gap:8px;height:40px;font-size:13px}
+#dhead b{font-weight:600;flex:1}
+#dsum{color:#8a8a8e;font-size:12px}
+#dbody{overflow:hidden;max-height:0}
+.dseg{display:flex;background:#eeeef0;border-radius:15px;padding:2px;margin:2px 0 10px;font-size:12px}
+.dseg span{flex:1;text-align:center;padding:6px 0;white-space:nowrap;border-radius:13px;transition:background .2s,box-shadow .2s}
+.dseg span.on{font-weight:600;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+#dcw{height:0;overflow:hidden}
+.dfrow{display:flex;gap:7px;align-items:center;padding-bottom:10px}
+.dfld{flex:1;height:34px;border-radius:10px;background:#efeff2;display:flex;align-items:center;padding:0 10px;font-weight:600;font-size:14px}
+.dfld .u{margin-left:auto;color:#8a8a8e;font-weight:400;font-size:12px}
+#dph{color:#c4c4c8;font-weight:500}
+#dcaret{display:inline-block;width:2px;height:17px;background:#3fae8f;margin-left:1px}
+.dunit{display:flex;background:#eeeef0;border-radius:15px;padding:2px;width:96px;font-size:12px}
+.dunit span{flex:1;text-align:center;padding:6px 0;border-radius:13px}
+.dunit .on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.damtrow{display:flex;justify-content:space-between;border-top:1px solid #e5e5ea;padding:10px 0 4px;font-size:13px}
+#dbtn{height:44px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;margin-top:12px}
+#dkb{position:absolute;left:0;right:0;bottom:0;height:226px;background:rgba(206,209,215,.97);border-radius:26px 26px 0 0;padding:14px 8px 0;z-index:8;transform:translateY(286px)}
+.dkeys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.dkeys i{font-style:normal;height:44px;border-radius:8px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px;line-height:1;box-shadow:0 1px 0 rgba(0,0,0,.25);color:#111}
+.dkeys i small{font-size:7px;letter-spacing:1.5px;font-weight:600;margin-top:2px}
+.dkeys i.blank{background:none;box-shadow:none}
+.dkeys i.on{background:#b9bdc4}
+#dgata{position:absolute;right:10px;top:-46px;height:36px;padding:0 16px;border-radius:18px;background:#fff;color:#3fae8f;font-weight:600;font-size:14px;display:flex;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.14)}
+#dgata.on{background:#e4e4e8}
+#proTag3{position:absolute;left:554px;top:0;z-index:50;background:#fff;color:#06705a;font-weight:700;font-size:15px;padding:6px 12px;border-radius:14px;white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.4);visibility:hidden}
 #proTag2{position:absolute;left:566px;top:584px;z-index:50;background:#fff;color:#06705a;font-weight:700;font-size:15px;padding:6px 12px;border-radius:14px;white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.4)}
 .fan .fs:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.18)}
 </style>
@@ -161,13 +194,52 @@ body{font-family:-apple-system,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto
 <div class="ex-card" style="top:340px;padding:12px 0">
  <div class="ex-sr"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M1.5 0h6l4 4v8.5a1.5 1.5 0 0 1-1.5 1.5h-8.5A1.5 1.5 0 0 1 0 12.5V1.5A1.5 1.5 0 0 1 1.5 0z" fill="#3478f6"/><path d="M3 7h6M3 9.5h6" stroke="#fff" stroke-width="1"/></svg><span style="font-weight:500">Receipts in Range</span><span class="ex-v" id="excnt">42</span></div>
  <div class="ex-sr"><svg width="14" height="11" viewBox="0 0 14 11"><rect width="14" height="11" rx="2" fill="#5cc463"/><rect y="3" width="14" height="2" fill="#fff" opacity=".85"/><rect x="2" y="7" width="2.5" height="1.5" fill="#fff"/></svg><span style="font-weight:500">Total (RON)</span><span class="ex-v" id="extot">2.730,20 RON</span></div>
+ <div class="ex-sr"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M1.5 0h6l4 4v8.5a1.5 1.5 0 0 1-1.5 1.5h-8.5A1.5 1.5 0 0 1 0 12.5V1.5A1.5 1.5 0 0 1 1.5 0z" fill="#3478f6"/><path d="M3 7h6M3 9.5h6" stroke="#fff" stroke-width="1"/></svg><span style="font-weight:500">Deductible total (RON)</span><span class="ex-v" id="exded">2.667,71 RON</span></div>
 </div>
 <div class="ex-btn" id="exbtn"><svg width="15" height="17" viewBox="0 0 15 17" fill="none" stroke="#3aa883" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 1v10M4 4.3L7.5 1 11 4.3"/><path d="M4.5 7H2.5v8.5h10V7h-2"/></svg><span id="exlab">Export 42 Receipts</span></div>
-<div class="ex-note" style="top:502px">Export your receipts as CSV (spreadsheet) or PDF (with images)</div>
+<div class="ex-note" style="top:523px">Export your receipts as CSV (spreadsheet) or PDF (with images)</div>
 <div class="tabbar" data-tab="4"></div>
 </div>
 
     <div class="rt sc" id="retro" style="background:linear-gradient(#0b1d16,#0f6a3d)"><div class="rt-bars"><i class="on"><b></b></i><i><b id="rtbar"></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="rt-top"><span>November</span><b>✕</b></div><div class="rt-c"><div class="rt-k">TOTAL SPENT</div><div class="rt-big"><span id="rtamt">2.730,20</span><br>RON</div><div class="rt-sub" id="rtsub">12% less than last month</div></div></div>
+
+    <div class="sc lt" id="ded">
+     <div class="dband"></div>
+     <div class="sb"><span>9:41</span><span class="sbi"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx=".8"/><rect x="4.6" y="5" width="3" height="6" rx=".8"/><rect x="9.2" y="2.6" width="3" height="8.4" rx=".8"/><rect x="13.8" y="0" width="3" height="11" rx=".8"/></svg><svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M1.2 3.9a9 9 0 0 1 12.6 0"/><path d="M3.7 6.4a5.4 5.4 0 0 1 7.6 0"/><circle cx="7.5" cy="9.2" r=".9" fill="currentColor" stroke="none"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".6" y=".6" width="21" height="10.8" rx="3.2" stroke="currentColor" stroke-opacity=".45" stroke-width="1.1"/><rect x="2.1" y="2.1" width="16" height="7.8" rx="1.9" fill="currentColor"/><path d="M23 4v4" stroke="currentColor" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>
+     <div class="dcb"><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path id="dback" d="M8 2L2 8l6 6" stroke="#3fae8f"/></svg></div>
+     <div class="nav">Receipt Details</div>
+     <div class="dgrp"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="#8a8a8e" stroke-width="1.6"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.5" stroke-width="1.8" stroke-linecap="round"/></svg><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="#34c759" stroke-width="1.6" stroke-linejoin="round"><path d="M3 4h14v10H8l-4 3v-3H3z"/><path d="M10 6.5v4M10 12v.5" stroke-width="1.8" stroke-linecap="round"/></svg><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="#34c759" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v10M6 6l4-4 4 4M5 9H4v9h12V9h-1"/></svg></div>
+     <div id="dscroll" style="position:absolute;left:14px;right:14px;top:92px">
+      <div style="height:120px;position:relative;overflow:hidden"><div id="dthumb" style="position:absolute;left:1px;top:0;width:300px;transform:scale(.42);transform-origin:50% 0"></div></div>
+      <div class="dcard">
+       <div class="dr"><span class="di" data-i="bld" data-c="#3b82f6"></span><b>Merchant:</b><span class="dv">OMV PETROM<br>MARKETING SRL</span><span style="color:#b0b0b5;margin-left:6px">☆</span></div>
+       <div class="dr"><span class="di" data-i="cal" data-c="#3b82f6"></span><b>Date:</b><span class="dv">Dec 1, 2026</span></div>
+       <div class="dr"><span class="di" data-i="clk" data-c="#3b82f6"></span><b>Time:</b><span class="dv">09:17:00</span></div>
+       <div class="dr"><span class="di" data-i="hash" data-c="#3b82f6"></span><b>Tax ID:</b><span class="dv">RO11201891</span></div>
+       <div class="dr"><span class="di" data-i="car" data-c="#3b82f6"></span><b>Category:</b><span class="dv">Transportation</span></div>
+       <div class="dr"><span class="di" data-i="money" data-c="#3b82f6"></span><b>Currency:</b><span class="dv">RON</span></div>
+       <div class="dr" style="border-top:1px solid #dcdce0;margin-top:6px;padding-top:12px"><span class="di" data-i="cardo" data-c="#5cc463"></span><b style="font-size:17px">Total:</b><span class="dv" style="color:#5cc463;font-weight:700;font-size:19px">249.97</span></div>
+       <div class="dr"><span class="di" data-i="pct" data-c="#3b82f6"></span><b>VAT</b><span class="dv">43.38</span></div>
+       <div style="display:flex;justify-content:space-between;font-size:10.5px;padding:0 0 4px 26px"><span>A 21%</span><span class="muted">43.38</span></div>
+      </div>
+      <div class="dcard" id="dcard">
+       <div id="dhead"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="#3b82f6" stroke-width="1.6" stroke-linejoin="round"><path d="M5 2.5h7l3.5 3.5v11.5H5z"/><path d="M8 10h5M8 13h5" stroke-linecap="round"/></svg><b>Deductible</b><span id="dsum">Full · 249.97</span><svg id="dchev" width="11" height="11" viewBox="0 0 12 12"><path d="M3 4.5L6 7.5 9 4.5" stroke="#8a8a8e" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+       <div id="dbody">
+        <div class="dseg"><span id="ds0" class="on">Full</span><span id="ds1">50%</span><span id="ds2">Other value</span></div>
+        <div id="dcw"><div class="dfrow"><div class="dfld"><span id="dtxt"></span><span id="dph">0</span><i id="dcaret"></i><span class="u">%</span></div><div class="dunit"><span class="on">%</span><span>RON</span></div></div></div>
+        <div class="damtrow"><span>Deductible amount</span><b id="damt">249.97 RON</b></div>
+       </div>
+      </div>
+      <div class="dcard">
+       <div class="dr" style="padding-top:2px"><span class="di" data-i="lst" data-c="#3b82f6"></span><b>Items:</b><span class="dv" style="font-size:10.5px">1 item(s)</span></div>
+       <div class="it"><span class="muted">1.</span><div><div>MOTORINA EVO D</div><div class="muted" style="font-size:10.5px">35.71 × 7.00</div></div><b>249.97</b></div>
+      </div>
+      <div class="dcard" style="padding:12px 14px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:14px">Notes</b><span style="width:16px;height:16px;border-radius:50%;background:#3fae8f;color:#fff;font-size:9px;display:grid;place-items:center">✎</span></div><div class="muted" style="font-size:11px;margin-top:8px">No notes yet</div></div>
+      <div id="dbtn"></div>
+     </div>
+     <div class="tabbar" data-tab="1"></div>
+     <div id="dkb"><div id="dgata">Done</div><div class="dkeys"><i id="dk1">1<small></small></i><i id="dk2">2<small>ABC</small></i><i id="dk3">3<small>DEF</small></i><i id="dk4">4<small>GHI</small></i><i id="dk5">5<small>JKL</small></i><i id="dk6">6<small>MNO</small></i><i id="dk7">7<small>PQRS</small></i><i id="dk8">8<small>TUV</small></i><i id="dk9">9<small>WXYZ</small></i><i class="blank"></i><i id="dk0">0</i><i><svg width="24" height="17" viewBox="0 0 24 17" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"><path d="M7 1h15v15H7L1 8.5z"/><path d="M11 5l7 7M18 5l-7 7" stroke-linecap="round"/></svg></i></div></div>
+    </div>
 
     <div class="sc lt" id="ana">
      <div style="position:absolute;left:0;right:0;top:0;height:170px;background:#eeeef3;z-index:4"></div>
@@ -248,12 +320,13 @@ body{font-family:-apple-system,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto
  </div>
  <svg id="pl" viewBox="0 0 800 1024" style="position:absolute;inset:0;z-index:49;pointer-events:none"></svg>
  <div id="pills"></div>
- <div id="proTag">Month &amp; Year: Cheltu Pro</div>
+ <div id="proTag">Cheltu Pro · 7 days free</div>
+ <div id="proTag3">Cheltu Pro · 7 days free</div>
  <div id="proTag2">Cheltu Pro · 7 days free</div>
 </div>
 
 <script>
-const DUR=40.5,$=id=>document.getElementById(id);
+const DUR=47.7,$=id=>document.getElementById(id);
 const cl=x=>Math.max(0,Math.min(1,x)),p=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,k)=>a+(b-a)*k;
 const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,out=x=>1-Math.pow(1-x,3);
 const back=x=>{const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
@@ -329,11 +402,62 @@ const K={
  x:[[0,0],[2.4,0],[3.6,150],[4.2,150],[5.2,0],[5.35,0],[5.85,-80],[7.3,-80],[7.9,0],[8.35,0],[8.85,-80],[10.95,-80],[11.6,80],[12.8,80],[13.5,-80],[16.6,-80],[17.2,0],[21.45,0],[22.1,-80],[24.9,-80],[25.5,0],[27,0]],
  y:[[0,0],[12.8,0],[13.6,30],[16.4,30],[17.2,0],[21.45,0],[22.1,20],[24.9,20],[25.5,0],[27,0]]
 };
-const CUR=[{a:23.0,b:23.55,f:[240,600],to:[165,474],tap:23.65,e:24.05},{a:4.4,b:5.1,f:[255,500],to:[165,650],tap:5.2,e:5.6},{a:9.4,b:10.1,f:[250,470],to:[165,661],tap:10.2,e:10.6},{a:12.2,b:12.8,f:[110,470],to:[225,676],tap:12.9,e:13.25}];
+const CUR=[{a:23.0,b:23.55,f:[240,600],to:[165,495],tap:23.65,e:24.05},{a:4.4,b:5.1,f:[255,500],to:[165,650],tap:5.2,e:5.6},{a:9.4,b:10.1,f:[250,470],to:[165,661],tap:10.2,e:10.6},{a:12.2,b:12.8,f:[110,470],to:[225,676],tap:12.9,e:13.25}];
 const CUR2=[{a:2.2,b:2.7,f:[205,330],to:[165,109],tap:2.8,e:3.2},{a:4,b:4.5,f:[165,300],to:[266,109],tap:4.6,e:5}];
-const PILLS=[['<em>1</em> Scan a receipt',3.3,4.45,'l',250,212,292,300],['<em>2</em> Read on device',6,7.55,'r',556,330,448,416],['<em>3</em> Save',8.85,10.9,'r',556,735,445,816],['<em>4</em> Budget on track',11.6,12.75,'l',236,182,347,256],['<em>5</em> See analytics',13.9,16.6,'r',552,410,481,496],['<em>6</em> Month in review',17.75,20.95,'c',400,110,400,171],['<em>7</em> Ready to export',22.25,24.9,'r',556,540,500,540]];
+const PILLS=[['<em>1</em> Scan a receipt',3.3,4.45,'l',250,212,292,300],['<em>2</em> Read on device',6,7.55,'r',556,330,448,416],['<em>3</em> Save',8.85,10.9,'r',556,735,445,816],['<em>4</em> Budget on track',11.6,12.75,'l',236,182,347,256],['<em>5</em> See analytics',13.9,16.6,'r',552,410,481,496],['<em>6</em> Month in review',17.75,20.95,'c',400,110,400,171],['<em>8</em> Ready to export',22.25,24.9,'r',556,540,500,540]];
 PILLS.forEach((P,i)=>{$('pills').insertAdjacentHTML('beforeend',`<div class="pill" id="pp${i}" style="top:${P[5]}px;${P[3]=='c'?'left:'+P[4]+'px;margin-left:-140px;width:280px;justify-content:center':P[3]=='r'?'left:'+P[4]+'px':'right:'+(800-P[4])+'px'}">${P[0]}</div>`);
  $('pl').insertAdjacentHTML('beforeend',`<g id="pg${i}"><path id="pln${i}" d="M${P[6]} ${P[7]}L${P[4]} ${P[5]}" stroke="rgba(255,255,255,.8)" stroke-width="1.8" pathLength="1" stroke-dasharray="1"/><circle cx="${P[6]}" cy="${P[7]}" r="6.5" fill="#0c110f" stroke="#fff" stroke-width="2.2"/></g>`)});
+const DA=21.5,DD=7.2,DL={full:'Full',edit:'Edit Receipt',save:'Save receipt',saved:'Saved',pill:'<em>7</em> Deduct a share'};
+const DR=[['c b','OMV PETROM MARKETING SRL'],['c','STATIA CLUJ-NAPOCA 3'],['c','CIF: RO11201891'],['hr'],['','MOTORINA EVO D'],['','35.71 L x 7.00','249.97 A'],['hr'],['B','TOTAL LEI','249.97'],['','CARD','249.97'],['hr'],['','TOTAL TVA A - 21%','43.38'],['hr'],['','DATA: 01-12-2026','ORA: 09:17'],['c s','BON FISCAL']];
+$('dthumb').innerHTML='<div class="receipt">'+DR.map(r=>r[0]=='hr'?'<div class="rl hr"></div>':`<div class="rl ${r[0]}"><span>${r[1]}</span>${r[2]?`<span>${r[2]}</span>`:''}</div>`).join('')+'</div>';
+$('pills').insertAdjacentHTML('beforeend',`<div class="pill" id="ppD" style="left:540px;top:0;visibility:hidden">${DL.pill}</div>`);
+$('pl').insertAdjacentHTML('beforeend',`<g id="pgD" style="visibility:hidden"><path id="plnD" d="M0 0" stroke="rgba(255,255,255,.8)" stroke-width="1.8" pathLength="1" stroke-dasharray="1"/><circle id="pcD" cx="0" cy="0" r="6.5" fill="#0c110f" stroke="#fff" stroke-width="2.2"/></g>`);
+const D$={};['ded','dscroll','dcard','dhead','dbody','dchev','ds0','ds1','ds2','dcw','dtxt','dph','dcaret','damt','dsum','dbtn','dback','dkb','dgata','dk7','dk5','ppD','pgD','plnD','pcD','proTag3'].forEach(i=>D$[i]=$(i));
+function dAt(e){let x=e.offsetWidth/2,y=e.offsetHeight/2,n=e;while(n&&n!==D$.ded){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}return[x,y]}
+const dTap=(t,a)=>1-.28*bump(p(t,a-.12,a+.2));
+function ded(u,post,t){
+ const on=u>=0;
+ vis(D$.ded,on?p(u,0,.25):(post?1-p(t,DA,DA+.25):0));
+ if(!on){vis(D$.ppD,0);vis(D$.pgD,0);vis(D$.proTag3,0);if(!post)return}
+ const uu=on?u:DD;
+ const DS=D$.dcard.offsetTop-120,sc=DS*io(p(uu,.3,1.1));
+ D$.dscroll.style.transform=`translateY(${-sc}px)`;
+ const ex=io(p(uu,1.6,2));D$.dbody.style.maxHeight=(ex*230)+'px';D$.dchev.style.transform=`rotate(${180*ex}deg)`;
+ const sel=uu<2.45?0:uu<3.15?1:2;
+ [D$.ds0,D$.ds1,D$.ds2].forEach((e,i)=>e.classList.toggle('on',i==sel));
+ const cx=io(p(uu,3.15,3.45));D$.dcw.style.height=(cx*44)+'px';D$.dcw.style.opacity=cx;
+ const txt=uu<3.95?'':uu<4.35?'7':'75';D$.dtxt.textContent=txt;D$.dph.style.display=txt?'none':'inline';
+ const kb=io(p(uu,3.2,3.55))*(1-io(p(uu,4.9,5.2)));
+ D$.dcaret.style.visibility=kb>.5&&Math.floor(uu*2.4)%2==0?'visible':'hidden';
+ let val,lab;
+ if(uu<2.45){val=249.97;lab=DL.full}
+ else if(uu<3.15){val=lerp(249.97,124.99,out(p(uu,2.45,2.8)));lab='50%'}
+ else if(uu<3.95){val=249.97;lab=DL.full}
+ else if(uu<4.35){val=17.5;lab='7%'}
+ else{val=lerp(17.5,187.48,out(p(uu,4.35,4.65)));lab='75%'}
+ D$.dsum.textContent=lab+' · '+val.toFixed(2);D$.damt.textContent=val.toFixed(2)+' RON';
+ const st=uu<2.45?0:uu<5.75?1:2,dis=uu>=3.15&&uu<3.95,b=D$.dbtn;
+ b.style.background=st==1?'linear-gradient(90deg,#4fb89a,#62c77a)':'#d8ebe5';b.style.color=st==1?'#fff':'#3fae8f';b.style.fontWeight=st==1?'700':'500';
+ b.style.opacity=dis?.45:1;b.style.transform=`scale(${1-.06*bump(p(uu,5.62,5.85))})`;
+ b.innerHTML=st==0?'✎ '+DL.edit:st==1?DL.save:'<svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="#3fae8f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l5 5 9-11"/></svg> '+DL.saved;
+ D$.dback.setAttribute('stroke',uu>=2.45&&uu<5.75?'#111':'#3fae8f');
+ D$.dkb.style.transform=`translateY(${(1-kb)*286}px)`;
+ D$.dk7.classList.toggle('on',uu>3.9&&uu<4.06);D$.dk5.classList.toggle('on',uu>4.3&&uu<4.46);D$.dgata.classList.toggle('on',uu>4.8&&uu<4.94);
+ if(!on)return;
+ const bx=tr(K.x,DA),by=tr(K.y,DA),bs=tr(K.s,DA),m=io(p(u,.2,.8));
+ el.phone.style.transform=`translate(${lerp(bx,-80,m)}px,${lerp(by,20,m)}px) scale(${lerp(bs,1.12,m)}) rotateX(${tr(K.rx,DA)}deg) rotateY(${tr(K.ry,DA)}deg)`;
+ const kbY=(1-kb)*286,P=(e,s)=>{const r=dAt(e);return[r[0],r[1]-(s?sc:0)+(s?0:kbY)]};
+ const W=[[1.45,P(D$.dhead,1),1.55],[2.3,P(D$.ds1,1),2.4],[3.0,P(D$.ds2,1),3.1],[3.85,P(D$.dk7,0),3.95],[4.25,P(D$.dk5,0),4.35],[4.75,P(D$.dgata,0),4.85],[5.6,P(D$.dbtn,1),5.7]];
+ let pos=[240,640],sc2=1,prevT=1.0;
+ for(const w of W){if(u<=prevT)break;const s0=Math.max(prevT+.2,w[0]-.45),k=io(p(u,s0,w[0]));pos=[lerp(pos[0],w[1][0],k),lerp(pos[1],w[1][1],k)];sc2=Math.min(sc2,dTap(u,w[2]));prevT=w[0]}
+ el.cur.style.transform=`translate(${pos[0]}px,${pos[1]}px) scale(${sc2})`;
+ el.cur.style.opacity=p(u,1,1.2)*(1-p(u,5.95,6.2));
+ const hy=dAt(D$.dhead)[1]-DS,Y=532.5+1.12*(13+hy-370.5),X0=400+1.12*(13+316-178)-80;
+ const o=p(u,1.2,1.4)*(1-p(u,6.45,6.7)),k2=out(p(u,1.4,1.7));
+ vis(D$.pgD,o);D$.plnD.setAttribute('d',`M${X0} ${Y}L540 ${Y}`);D$.plnD.style.strokeDashoffset=1-out(p(u,1.25,1.55));D$.pcD.setAttribute('cx',X0);D$.pcD.setAttribute('cy',Y);
+ D$.ppD.style.top=Y+'px';vis(D$.ppD,k2*(1-p(u,6.45,6.7)));D$.ppD.style.transform=`translateX(${-10*(1-k2)}px)`;
+ D$.proTag3.style.top=(Y+38)+'px';vis(D$.proTag3,p(u,1.5,1.7)*(1-p(u,6.4,6.6)));
+}
 const el={};['exp','exbtn','excnt','extot','exlab','retro','fanL','fanR','rtbar','rtamt','phone','paper','splash','cam','res','home','ana','logo','sptext','badge','chk','hints','ctop','shutter','reading','brk','beam','flash','camrec','rtot','save','rscroll','ascroll','aplab','pgw','pgm','pgy','ln','plot','bub','bday','bname','bamt','bcnt','bud','pct','bbar','left','wtot','wcnt','wavg','today','newrec','cur'].forEach(i=>el[i]=$(i));
 
 const RS=Math.max(0,$('rscroll').offsetHeight-(715-92-88));
@@ -341,7 +465,7 @@ const HOLDS=[[4.15,1],[7.29,.8],[9.4,1.1],[12.15,1.2],[14.6,3],[16.3,6.4]];
 const exRows=[...document.querySelectorAll('#exp .ex-h,#exp .ex-card,#exp .ex-note,#exp .ex-btn')];
 function expo(t){
  exRows.forEach((e,i)=>{const k=out(p(t,21.6+i*.05,21.95+i*.05));e.style.opacity=k;e.style.translate=`0 ${10*(1-k)}px`});
- const c=out(p(t,21.9,22.6));el.excnt.textContent=Math.round(42*c);el.extot.textContent=fmt(2730.2*c)+' RON';
+ const c=out(p(t,21.9,22.6));el.excnt.textContent=Math.round(42*c);el.extot.textContent=fmt(2730.2*c)+' RON';$('exded').textContent=fmt(2667.71*c)+' RON';
  el.exbtn.style.scale=String(1-.06*bump(p(t,23.55,23.9)));
  const on=t>=23.7&&t<24.95;el.exbtn.style.background=on?'#3aa883':'#fff';el.exbtn.style.color=on?'#fff':'#3aa883';
  el.exlab.textContent=on?'Preparing export…':'Export 42 Receipts';
@@ -356,15 +480,17 @@ function retro(t){
   e.style.transform=`translate(${px+d*182*k}px,${py+34*k}px) rotate(${d*8*k}deg) scale(${sc*(.98-.11*Math.min(1,k))})`});
 }
 function render(T){let t=T;const loc={};for(const[h,d]of HOLDS){loc[h]=t-h;if(t>h)t=t<h+d?h:t-d}
+ let du=-1,dpost=false;if(t>=DA+DD){t-=DD;dpost=true}else if(t>=DA){du=t-DA;t=DA}
  const dd=loc[14.6],ee=loc[16.3];
  el.rscroll.style.transform=`translateY(${-RS*io(p(loc[9.4],.1,1.05))}px)`;
  el.phone.style.transform=`translate(${tr(K.x,t)}px,${tr(K.y,t)}px) scale(${tr(K.s,t)}) rotateX(${tr(K.rx,t)}deg) rotateY(${tr(K.ry,t)}deg)`;
+ if(dpost&&t<22.1)el.phone.style.transform=`translate(-80px,20px) scale(1.12) rotateX(${tr(K.rx,t)}deg) rotateY(${tr(K.ry,t)}deg)`;
  vis(el.splash,t>=26.25?1:1-p(t,2.2,2.5));
  vis(el.cam,t>=2.1&&t<7.95?1:0);
  vis(el.res,t>=7.95?1-p(t,11,11.3):0);
  vis(el.home,p(t,11,11.3)*(1-p(t,12.95,13.2)));
  vis(el.ana,p(t,12.95,13.2)*(1-p(t,16.85,17.1)));
- vis(el.retro,p(t,16.85,17.1)*(1-p(t,21.5,21.75)));
+ vis(el.retro,p(t,16.85,17.1)*(1-p(t,21.5,21.75)));if(dpost)vis(el.retro,0);
  vis(el.exp,t<26.25?p(t,21.5,21.75):0);
  expo(t);
  retro(t);
@@ -418,6 +544,7 @@ function render(T){let t=T;const loc={};for(const[h,d]of HOLDS){loc[h]=t-h;if(t>
   const e=$('pp'+i);vis(e,k*off);e.style.transform=P[3]=='c'?`translateY(${10*(1-k)}px)`:`translateX(${(P[3]=='r'?-10:10)*(1-k)}px)`});
  vis($('proTag'),p(ee,2.85,3.1)*(1-p(t,16.35,16.6)));
  vis($('proTag2'),p(t,22.6,22.9)*(1-p(t,24.65,24.9)));$('proTag2').style.transform=`translateY(${8*(1-out(p(t,22.6,22.95)))}px)`;
+ ded(du,dpost,t);
 }
 
 const stage=$('stage');

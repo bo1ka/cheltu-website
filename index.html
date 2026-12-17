@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="site-version" content="2026.11.19">
+    <meta name="site-version" content="2026.12.17">
     <title>Cheltu: scanează bonuri, urmărește cheltuieli</title>
-    <meta name="description" content="Fotografiezi bonul, iar Cheltu scoate singur magazinul, produsele și totalul. Fără cont. Bonurile rămân pe telefonul tău.">
+    <meta name="description" content="Fotografiezi bonul, iar Cheltu citește magazinul, produsele și totalul direct pe telefon. Fără cont.">
     <meta property="og:title" content="Cheltu: scanează bonuri, urmărește cheltuieli">
-    <meta property="og:description" content="Fotografiezi bonul, iar Cheltu scoate singur magazinul, produsele și totalul. Fără cont. Bonurile rămân pe telefonul tău.">
+    <meta property="og:description" content="Fotografiezi bonul, iar Cheltu citește magazinul, produsele și totalul direct pe telefon. Fără cont.">
     <meta property="og:locale" content="ro_RO">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://cheltu.ro/">
@@ -18,16 +18,15 @@
     <meta property="og:site_name" content="Cheltu">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Cheltu: scanează bonuri, urmărește cheltuieli">
-    <meta name="twitter:description" content="Fără cont. Fără email. Fără parolă. Bonurile rămân pe telefonul tău.">
+    <meta name="twitter:description" content="Fără cont. Fără email. Fără parolă. Scanezi bonurile direct pe telefon.">
     <meta property="og:image" content="https://cheltu.ro/og-image.png">
     <meta name="twitter:image" content="https://cheltu.ro/og-image.png">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <meta http-equiv="Content-Security-Policy" content="font-src 'self'">
+    <link rel="stylesheet" href="assets/fonts/fonts.css">
     <style>
         :root {
             --paper: #EDF1EC;
@@ -55,6 +54,8 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
+        /* Jump straight to policy links without scrolling through the release notes. */
+        html:has(#privacy:target, #terms:target) { scroll-behavior: auto; }
         body {
             font-family: var(--sans);
             font-size: 17px;
@@ -281,7 +282,8 @@
         }
         .slip .total span:first-child { font-size: 0.85rem; letter-spacing: 0.12em; }
         .slip .total span:last-child { font-size: 1.3rem; letter-spacing: -0.02em; }
-        .slip .alt { font-family: var(--mono); font-size: 0.85rem; color: var(--ink-soft); text-align: right; margin-top: 4px; }
+        .slip .alt { font-family: var(--mono); font-size: 1.1rem; font-weight: 600; text-align: right; margin-top: 10px; }
+        .slip .billing { font-size: 0.95rem; line-height: 1.5; margin-top: 10px; }
         .slip .trial { margin-top: 16px; font-weight: 700; color: var(--mint-deep); }
         .slip.pro .total { background: #D9F5EA; margin-left: -30px; margin-right: -30px; padding: 16px 30px; border-top: 0; margin-top: 20px; }
 
@@ -292,6 +294,7 @@
         .row > div:first-child p { color: var(--ink-soft); margin-top: 10px; }
         #whats-new > p, #whats-new > h2 { display: none; }
         .update-item { max-width: 40em; }
+        .update-item ~ .update-item { display: none; }
         .update-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 12px; }
         .update-version { font-family: var(--mono); font-weight: 600; font-size: 0.95rem; background: var(--ink); color: var(--slip); padding: 3px 10px; border-radius: 6px; }
         .update-date { color: var(--ink-soft); font-size: 0.95rem; }
@@ -318,7 +321,7 @@
         .mail:hover { color: var(--mint-deep); }
         .mail + p { color: var(--ink-soft); margin-top: 12px; }
 
-        /* ---------- legal (markup copied verbatim from the current page) ---------- */
+        /* ---------- legal ---------- */
         .legal { background: #E4E9E3; padding: 24px 0 72px; }
         .privacy-policy { max-width: 800px; margin: 0 auto; padding: 56px 28px 0; font-size: 0.97rem; }
         .privacy-policy h2 { font-size: 1.7rem; margin-bottom: 8px; }
@@ -326,6 +329,7 @@
         .privacy-section { margin-bottom: 22px; }
         .privacy-section h3 { font-size: 1.05rem; margin-bottom: 6px; letter-spacing: -0.01em; }
         .privacy-section p, .privacy-section li { color: var(--ink-soft); }
+        .privacy-section p + p, .privacy-section li + li { margin-top: 8px; }
         .privacy-section ul { padding-left: 20px; margin-top: 6px; }
         .privacy-section a { color: var(--mint-deep); }
         .terms-lang-toggle { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
@@ -412,7 +416,7 @@
                     <p class="lede">Fotografiezi bonul, iar <strong class="brand">Cheltu</strong> scoate singur magazinul, produsele și totalul. Vezi cheltuielile pe categorii și ții bugetul lunii sub control, direct pe telefon.</p>
                     <div class="cta">
                         <a class="badge" href="https://apps.apple.com/app/apple-store/id6760303155?pt=128636964&amp;ct=web-cheltu-ro&amp;mt=8">
-                            <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ro-ro" alt="Descarcă din App Store" width="168" height="56">
+                            <img src="assets/app-store-ro.svg" alt="Descarcă din App Store" width="168" height="56">
                         </a>
                         <span class="nocont">Fără cont</span>
                     </div>
@@ -423,7 +427,7 @@
                 </div>
 
                 <div class="demo demo-anim" role="img" aria-label="Animație: Cheltu scanează un bon de la Five Coffee Roasters, îl salvează, arată bugetul și analizele pe săptămână, lună și an, apoi Retrospectiva lunii, suma deductibilă pe un bon de carburant și exportul pentru decont.">
-                    <iframe id="heroAnim" src="assets/hero-animation.html?v=4" title="Cheltu: scanezi, salvezi, analizezi, exporți" aria-hidden="true" tabindex="-1" scrolling="no"></iframe>
+                    <iframe id="heroAnim" src="assets/hero-animation.html?v=5" title="Cheltu: scanezi, salvezi, analizezi, exporți" aria-hidden="true" tabindex="-1" scrolling="no"></iframe>
                 </div>
             </div>
         </section>
@@ -533,12 +537,12 @@
             <div class="wrap vault-grid">
                 <div>
                     <h2><span>Fără cont.</span><span>Fără email.</span><span>Fără parolă.</span></h2>
-                    <p>Cheltu citește bonurile direct pe telefon și funcționează fără internet. Bonurile tale rămân la tine: nu le vedem, nu le vindem, nu le trimitem nicăieri.</p>
+                    <p>Cheltu citește bonurile direct pe telefon, chiar și fără internet. Tu alegi dacă faci un backup, exporți date sau ne trimiți un bon pentru verificare.</p>
                 </div>
                 <ul>
                     <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gata în 2 secunde, fără înregistrare</li>
-                    <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Datele rămân pe telefonul tău</li>
-                    <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nimeni nu vede cheltuielile tale</li>
+                    <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Bonuri salvate pe telefon</li>
+                    <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Analize de cheltuieli calculate local</li>
                     <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Backup doar dacă vrei tu</li>
                 </ul>
             </div>
@@ -547,7 +551,7 @@
         <section class="pricing" id="pricing">
             <div class="wrap">
                 <h2>Începe gratuit. Treci la Pro când ai nevoie.</h2>
-                <p class="lede">Scanarea rămâne nelimitată și gratuită. Pro adaugă istoricul complet, backup în iCloud și exportul, cu 7 zile de probă gratuită.</p>
+                <p class="lede">Scanarea rămâne nelimitată și gratuită. Pro adaugă istoricul complet, backup în iCloud și exportul.</p>
                 <div class="slips">
                     <div class="slip-wrap">
                         <div class="slip">
@@ -560,7 +564,7 @@
                                 <li>Retrospectiva lunii și „Prima săptămână în cifre”</li>
                                 <li>Ultimele 4 săptămâni de analize, mereu la vedere</li>
                                 <li>Backup local inclus</li>
-                                <li>Fără cont. Datele rămân pe dispozitiv</li>
+                                <li>Fără cont. Bonuri salvate local</li>
                                 <li class="no">Istoric nelimitat de analize</li>
                                 <li class="no">Tendințe lunare și anuale</li>
                                 <li class="no">Evoluția prețurilor la produse</li>
@@ -583,8 +587,10 @@
                                 <li>Export de bonuri: individual, pe un interval de timp sau pe toate odată</li>
                             </ul>
                             <p class="total"><span>TOTAL</span><span>9,99 RON / lună</span></p>
-                            <p class="alt">sau 59,99 RON / an (6 luni gratis)</p>
-                            <p class="trial">Primele 7 zile sunt gratuite, la ambele variante.</p>
+                            <p class="alt">sau 59,99 RON / an</p>
+                            <p class="trial">Poți primi o perioadă de probă gratuită dacă ești eligibil.</p>
+                            <p class="billing">Prețuri pentru România. Verifică prețul, perioada de facturare și eventualele oferte în App Store înainte de cumpărare.</p>
+                            <p class="billing">După probă, plătești prețul planului ales. Abonamentul se reînnoiește automat. Ca să eviți plata, anulează din Configurări → numele tău → Abonamente cu cel puțin 24 de ore înainte de sfârșitul perioadei de probă sau de facturare.</p>
                         </div>
                     </div>
                 </div>
@@ -609,7 +615,7 @@
             </div>
             <ul>
                 <li>Prima săptămână în cifre: după 5 bonuri vezi cât ai cheltuit și pe ce.</li>
-                <li>Abonamentul anual este acum prima opțiune, cu luni gratis față de plata lunară.</li>
+                <li>Abonamentul anual apare acum primul și costă mai puțin decât 12 plăți lunare.</li>
             </ul>
         </div>
 
@@ -671,7 +677,7 @@
                         </details>
                         <details>
                             <summary>Unde sunt stocate datele mele?</summary>
-                            <p>Bonurile și cheltuielile tale sunt stocate exclusiv pe telefonul tău. Cheltu nu are servere pentru datele tale și nu îți poate vedea bonurile. Folosim doar statistici anonime de utilizare și rapoarte de erori, fără conținutul bonurilor. Tu deții controlul total.</p>
+                            <p>Cheltu salvează bonurile pe dispozitiv. Poți face un backup local sau, cu Pro, în iCloud. <a href="#privacy">Politica de confidențialitate</a> explică ce date de utilizare și diagnostic trimite aplicația.</p>
                         </details>
                         <details>
                             <summary>Ce se întâmplă dacă șterg aplicația?</summary>
@@ -683,7 +689,7 @@
                         </details>
                         <details>
                             <summary>Funcționează fără internet?</summary>
-                            <p>Da. Scanarea bonurilor, bugetul și analizele funcționează complet offline. Internetul este necesar doar pentru căutarea produselor după cod de bare și pentru backup pe iCloud.</p>
+                            <p>Da. Poți scana bonuri, urmări bugetul și analiza cheltuielile fără internet. Ai nevoie de conexiune pentru funcții precum căutarea după codul de bare, backupul în iCloud și gestionarea abonamentului.</p>
                         </details>
                         <details>
                             <summary>Cum îmi recuperez datele?</summary>
@@ -712,79 +718,70 @@
 
     <div class="legal">
     <section class="privacy-policy" id="privacy">
-        <h2>Politica de Confidențialitate <span style="font-size: 16px; font-weight: 400; color: var(--text-secondary);">/ Privacy Policy</span></h2>
-        <p class="updated">Ultima actualizare / Last updated: Noiembrie / November 2026</p>
+        <div lang="ro">
+            <h2>Politica de confidențialitate</h2>
+            <p class="updated"><time datetime="2026-12-17">Ultima actualizare pe 17 decembrie 2026</time></p>
+        </div>
+        <div lang="en" hidden>
+            <h2>Privacy Policy</h2>
+            <p class="updated"><time datetime="2026-12-17">Last updated on December 17, 2026</time></p>
+        </div>
+        <div lang="it" hidden>
+            <h2>Informativa sulla privacy</h2>
+            <p class="updated"><time datetime="2026-12-17">Ultimo aggiornamento il 17 dicembre 2026</time></p>
+        </div>
 
         <div class="terms-lang-toggle">
-            <button class="terms-lang-btn active" data-lang="ro" onclick="switchPrivacyLang('ro')">🇷🇴 Română</button>
-            <button class="terms-lang-btn" data-lang="en" onclick="switchPrivacyLang('en')">🇬🇧 English</button>
-            <button class="terms-lang-btn" data-lang="it" onclick="switchPrivacyLang('it')">🇮🇹 Italiano</button>
+            <button class="terms-lang-btn active" data-lang="ro" aria-pressed="true" onclick="switchPrivacyLang('ro')">🇷🇴 Română</button>
+            <button class="terms-lang-btn" data-lang="en" aria-pressed="false" onclick="switchPrivacyLang('en')">🇬🇧 English</button>
+            <button class="terms-lang-btn" data-lang="it" aria-pressed="false" onclick="switchPrivacyLang('it')">🇮🇹 Italiano</button>
         </div>
 
         <!-- ROMANIAN -->
-        <div id="privacy-ro" class="terms-lang-content">
+        <div id="privacy-ro" class="terms-lang-content" lang="ro">
             <div class="privacy-section">
-                <h3>Colectarea Datelor</h3>
-                <p>Colectăm doar datele necesare pentru serviciul de scanare a bonurilor. Datele bonurilor tale sunt stocate local pe dispozitiv și opțional sincronizate cu contul tău personal iCloud.</p>
+                <h3>Ce se întâmplă când scanezi un bon</h3>
+                <p>Cheltu folosește camera pentru a scana bonuri și coduri de bare. Apple Vision recunoaște textul pe dispozitiv, fără a încărca fotografia pe un server pentru citire. Poți salva fotografia și în biblioteca foto.</p>
+                <p>Aplicația salvează bonurile și bugetele pe dispozitiv. Tot pe dispozitiv, aplicația clasifică bonurile, calculează cheltuielile și pregătește rapoartele. Nu vindem datele tale personale și nu le transmitem altor companii în scopuri de marketing.</p>
             </div>
 
             <div class="privacy-section">
-                <h3>Utilizarea Datelor</h3>
-                <p>Datele bonurilor tale sunt utilizate exclusiv pentru funcționalitatea aplicației. Nu vindem, nu partajăm și nu transferăm datele tale personale către terți în scopuri de marketing.</p>
+                <h3>Backup și export</h3>
+                <p>Poți crea o copie de siguranță locală sau, cu Cheltu Pro, în contul tău iCloud, gestionat de Apple. Noi nu putem accesa copia ta din iCloud. Dacă exporți sau partajezi fișiere, alegi unde le salvezi și cui le trimiți.</p>
             </div>
 
             <div class="privacy-section">
-                <h3>Stocarea Datelor</h3>
-                <p>Toate datele bonurilor sunt stocate în siguranță pe dispozitivul tău și opțional în contul tău personal iCloud. Nu avem acces la datele tale.</p>
+                <h3>Când ne trimiți un bon</h3>
+                <p>Nu ai nevoie de un cont Cheltu. Dacă alegi „Ceva citit greșit?”, aplicația pregătește un e-mail sau deschide opțiunile de partajare. Raportul poate include fotografia, textul citit și detaliile bonului. Tu alegi dacă îl trimiți și cui.</p>
+                <p>Dacă ne trimiți raportul prin e-mail, vedem adresa ta și conținutul mesajului. Folosim bonul doar pentru a îmbunătăți recunoașterea. Pentru ștergerea mesajului, scrie-ne la <a href="mailto:support@cheltu.ro">support@cheltu.ro</a>.</p>
             </div>
 
             <div class="privacy-section">
-                <h3>Cameră și Fotografii</h3>
-                <p>Aplicația folosește camera pentru a scana bonuri și coduri de bare. Fotografiile sunt procesate pe dispozitiv și nu sunt încărcate pe niciun server. Poți salva opțional fotografiile scanate în biblioteca foto.</p>
+                <h3>Utilizarea aplicației și diagnosticare</h3>
+                <p>La pornire, Cheltu inițializează servicii Google Firebase. Firebase Analytics ne ajută să înțelegem ce funcții sunt folosite. Evenimentele pot include ora unei acțiuni, numărul de articole, moneda, atingerea unui prag de buget și starea abonamentului.</p>
+                <p>Firebase Crashlytics ne ajută să identificăm cauzele blocărilor. Rapoartele pot include acțiuni recente și detalii tehnice. Firebase Performance Monitoring poate măsura timpul de pornire și durata cererilor de rețea. Aceste servicii pot prelucra informații despre dispozitiv, adresa IP și identificatori care pot asocia evenimentele cu aceeași instalare a aplicației.</p>
+                <p>În unele versiuni, evenimentele de utilizare pot include categoria bonului sau suma bugetului. Rapoartele de blocare pot include numele magazinului și totalul bonului. Aceste informații pot dezvălui obiceiuri de cumpărare.</p>
             </div>
 
             <div class="privacy-section">
-                <h3>Procesare OCR (Recunoaștere Optică a Caracterelor)</h3>
-                <p>Recunoașterea textului de pe bonuri este realizată cu Apple Vision. Toată procesarea are loc local pe dispozitiv — nicio imagine sau text nu este trimis către servere externe.</p>
+                <h3>Căutarea produselor și actualizări</h3>
+                <p>Când cauți un produs după codul de bare, aplicația trimite codul către Open Food Facts. Acesta poate identifica produsul. Pentru a verifica dacă există actualizări, aplicația poate contacta Apple și cheltu.ro. Aceste servicii primesc și date de conexiune, cum ar fi adresa IP.</p>
             </div>
 
             <div class="privacy-section">
-                <h3>Trimiterea unui bon către noi</h3>
-                <p>Dacă un bon a fost citit greșit, poți alege să ni-l trimiți din „Ceva citit greșit?”. Cheltu deschide un e-mail cu fotografia bonului, textul citit și detaliile găsite. Nimic nu este trimis până nu apeși Trimite, iar noi îl folosim doar pentru a îmbunătăți citirea bonurilor. Cheltu nu trimite niciodată bonuri singur. Pentru ștergerea unui e-mail trimis, scrie-ne la <a href="mailto:support@cheltu.ro" style="color: var(--green-dark);">support@cheltu.ro</a>.</p>
+                <h3>Abonamente</h3>
+                <p>Apple procesează plățile prin App Store. Cheltu verifică starea abonamentului pentru a activa funcțiile Pro. Nu primim datele cardului tău.</p>
             </div>
 
             <div class="privacy-section">
-                <h3>Analiză și Raportare Erori</h3>
-                <p>Folosim Firebase Analytics și Firebase Crashlytics pentru a înțelege modul de utilizare al aplicației și pentru a remedia erorile. Aceste date sunt anonime și nu includ conținutul bonurilor sau informații financiare personale. <a href="https://policies.google.com/privacy" style="color: var(--green-dark);">Află mai multe despre practicile de confidențialitate Google</a>.</p>
+                <h3>Vizitele pe cheltu.ro</h3>
+                <p>Folosim <a href="https://developers.cloudflare.com/web-analytics/get-started/rum-beacon/">Cloudflare Web Analytics</a> pentru a măsura vizitele și viteza de încărcare a paginilor. Când te apropii de secțiunea „Noutăți”, browserul poate cere de la Apple informații despre ultima versiune. Furnizorii primesc date de conexiune, inclusiv adresa IP. Fonturile și siglele App Store se încarcă de pe cheltu.ro.</p>
             </div>
 
             <div class="privacy-section">
-                <h3>Servicii Terțe</h3>
-                <p>Aplicația utilizează următoarele servicii terțe:</p>
-                <ul>
-                    <li><strong>Firebase Analytics & Crashlytics</strong> — pentru analize anonimizate de utilizare și raportare de erori. Nu sunt colectate date personale identificabile.</li>
-                    <li><strong>Open Food Facts (openfoodfacts.org)</strong> — pentru căutarea produselor după cod de bare. Se transmite doar numărul codului de bare, fără date personale.</li>
-                </ul>
-            </div>
-
-            <div class="privacy-section">
-                <h3>Achiziții în Aplicație</h3>
-                <p>Abonamentele sunt procesate prin App Store-ul Apple. Nu avem acces la informațiile tale de plată. Politica de confidențialitate Apple guvernează modul în care datele achizițiilor tale sunt gestionate.</p>
-            </div>
-
-            <div class="privacy-section">
-                <h3>iCloud Backup (Pro)</h3>
-                <p>Funcția de backup iCloud, disponibilă în versiunea Pro, utilizează contul iCloud al utilizatorului pentru stocarea unei copii de siguranță. Datele sunt gestionate de Apple conform politicii de confidențialitate Apple și nu sunt accesibile dezvoltatorului.</p>
-            </div>
-
-            <div class="privacy-section">
-                <h3>Drepturile Tale</h3>
-                <p>Poți șterge toate datele tale oricând din Setări → Șterge Toate Datele. Deoarece datele sunt stocate local pe dispozitiv și în contul tău personal iCloud, ștergerea lor le elimină complet. Nu păstrăm nicio copie, cu excepția bonurilor pe care alegi să ni le trimiți prin e-mail.</p>
-            </div>
-
-            <div class="privacy-section">
-                <h3>Fără Conturi</h3>
-                <p>Cheltu nu necesită și nu oferă funcționalitate de creare a unui cont. Nu se colectează adrese de email, numere de telefon sau alte date de identificare. Dacă ne scrii, de exemplu ca să ne trimiți un bon, vedem adresa de pe care scrii.</p>
+                <h3>Păstrarea și ștergerea datelor</h3>
+                <p>În Cheltu, Setări → Șterge toate datele elimină bonurile, comercianții, bugetele și corecțiile de categorii învățate de aplicație. Preferințele se păstrează. Șterge separat copiile de siguranță locale și din iCloud, fotografiile din bibliotecă și fișierele exportate.</p>
+                <p>Ștergerea din aplicație nu retrage mesajele trimise sau datele deja transmise către Firebase. Durata de păstrare depinde de serviciu și de setările acestuia. Consultă <a href="https://firebase.google.com/support/privacy">detaliile despre păstrarea datelor în Firebase</a>. Pentru întrebări sau cereri de acces, corectare ori ștergere, scrie-ne la <a href="mailto:support@cheltu.ro">support@cheltu.ro</a>.</p>
             </div>
 
             <div class="privacy-section">
@@ -804,69 +801,50 @@
         </div>
 
         <!-- ENGLISH -->
-        <div id="privacy-en" class="terms-lang-content" style="display: none;">
+        <div id="privacy-en" class="terms-lang-content" lang="en" hidden>
             <div class="privacy-section">
-                <h3>Data Collection</h3>
-                <p>We only collect data necessary for the receipt scanning service. Your receipt data is stored locally on your device and optionally synced with your personal iCloud account.</p>
+                <h3>What happens when you scan a receipt</h3>
+                <p>Cheltu uses the camera to scan receipts and barcodes. Apple Vision reads the text on your device without uploading the photo to a server for recognition. You can also save the photo to your photo library.</p>
+                <p>Cheltu stores receipts and budgets on your device, where it assigns categories, calculates spending and prepares reports. We do not sell your personal data or share it with other companies for marketing.</p>
             </div>
 
             <div class="privacy-section">
-                <h3>Data Usage</h3>
-                <p>Your receipt data is used exclusively for app functionality. We do not sell, share, or transfer your personal data to third parties for marketing purposes.</p>
+                <h3>Backups and exports</h3>
+                <p>You can create a local backup or, with Cheltu Pro, back up to your personal iCloud account. Apple manages iCloud. We cannot access your iCloud backup. When you export or share files, you choose where to save them and who receives them.</p>
             </div>
 
             <div class="privacy-section">
-                <h3>Data Storage</h3>
-                <p>All receipt data is stored securely on your device and optionally in your personal iCloud account. We do not have access to your data.</p>
+                <h3>Sending us a receipt</h3>
+                <p>You can use Cheltu without an account. If you choose “Something read wrong?”, the app prepares an email or opens the share sheet. A report can include the photo, recognized text and receipt details. You decide whether to send it and who receives it.</p>
+                <p>If you email us a report, we receive your email address and message. We use the receipt only to improve recognition. To request deletion of the email, contact <a href="mailto:support@cheltu.ro">support@cheltu.ro</a>.</p>
             </div>
 
             <div class="privacy-section">
-                <h3>Camera & Photos</h3>
-                <p>The app uses the camera to scan receipts and barcodes. Photos are processed on-device and are not uploaded to any server. You can optionally save scanned photos to your photo library.</p>
+                <h3>App usage and diagnostics</h3>
+                <p>Cheltu starts Google Firebase services when you open the app. Firebase Analytics helps us understand which features people use. Events can include the time of an action, item count, currency, whether you reached a budget threshold and subscription status.</p>
+                <p>Firebase Crashlytics helps us diagnose crashes. Reports can include recent actions and technical details. Firebase Performance Monitoring can measure app startup and network request times. These services may process device information, your IP address and identifiers that can link events to the same app installation.</p>
+                <p>In some app versions, usage events can include the receipt category or budget amount. Crash reports can include the store name and receipt total. These details can reveal shopping habits.</p>
             </div>
 
             <div class="privacy-section">
-                <h3>OCR Processing (Optical Character Recognition)</h3>
-                <p>Text recognition from receipts is performed using Apple Vision. All processing happens locally on your device — no images or text are sent to external servers.</p>
+                <h3>Product lookups and app updates</h3>
+                <p>When you look up a product by barcode, Cheltu sends the barcode to Open Food Facts. The code can identify the product. Cheltu may contact Apple and cheltu.ro to check for updates. These services also receive connection details such as your IP address.</p>
             </div>
 
             <div class="privacy-section">
-                <h3>Sending a Receipt to Us</h3>
-                <p>If a receipt was read wrong, you can choose to send it to us from "Something read wrong?". Cheltu opens an email with that receipt's photo, the text it read and the details it found. Nothing is sent until you press Send, and we use it only to improve receipt reading. Cheltu never sends receipts on its own. To have an email you sent deleted, write to us at <a href="mailto:support@cheltu.ro" style="color: var(--green-dark);">support@cheltu.ro</a>.</p>
+                <h3>Subscriptions</h3>
+                <p>Apple processes payments through the App Store. Cheltu checks your subscription status to enable Pro features. We do not receive your card details.</p>
             </div>
 
             <div class="privacy-section">
-                <h3>Analytics & Crash Reporting</h3>
-                <p>We use Firebase Analytics and Firebase Crashlytics to understand app usage and fix bugs. This data is anonymous and does not include receipt content or personal financial information. <a href="https://policies.google.com/privacy" style="color: var(--green-dark);">Learn more about Google's privacy practices</a>.</p>
+                <h3>Visits to cheltu.ro</h3>
+                <p>We use <a href="https://developers.cloudflare.com/web-analytics/get-started/rum-beacon/">Cloudflare Web Analytics</a> to measure visits and page load times. As you approach the “What’s new” section, your browser may request the latest release notes from Apple. These providers receive connection details, including your IP address. Fonts and App Store badges load from cheltu.ro.</p>
             </div>
 
             <div class="privacy-section">
-                <h3>Third-Party Services</h3>
-                <p>The app uses the following third-party services:</p>
-                <ul>
-                    <li><strong>Firebase Analytics & Crashlytics</strong> — for anonymized usage analytics and crash reporting. No personally identifiable data is collected.</li>
-                    <li><strong>Open Food Facts (openfoodfacts.org)</strong> — for product lookup by barcode. Only the barcode number is transmitted, with no personal data.</li>
-                </ul>
-            </div>
-
-            <div class="privacy-section">
-                <h3>In-App Purchases</h3>
-                <p>Subscriptions are processed through the Apple App Store. We do not have access to your payment information. Apple's privacy policy governs how your purchase data is handled.</p>
-            </div>
-
-            <div class="privacy-section">
-                <h3>iCloud Backup (Pro)</h3>
-                <p>The iCloud backup feature, available in the Pro version, uses the user's iCloud account for storing a backup copy. Data is managed by Apple in accordance with Apple's privacy policy and is not accessible to the developer.</p>
-            </div>
-
-            <div class="privacy-section">
-                <h3>Your Rights</h3>
-                <p>You can delete all your data at any time from Settings → Clear All Data. Since data is stored locally on your device and in your personal iCloud account, deleting it removes it completely. We do not retain any copies, except receipts you choose to email us.</p>
-            </div>
-
-            <div class="privacy-section">
-                <h3>No Accounts</h3>
-                <p>Cheltu does not require or offer account creation functionality. No email addresses, phone numbers, or other identifying data is collected. If you email us, for example to send a receipt, we see the address you write from.</p>
+                <h3>Retention and deletion</h3>
+                <p>In Cheltu, Settings → Clear All Data removes receipts, merchants, budgets and learned category corrections. Preferences are kept. Delete local and iCloud backups, photos in your library and exported files separately.</p>
+                <p>Clearing the app does not recall messages or erase data already sent to Firebase. Retention periods depend on the service and its settings. See <a href="https://firebase.google.com/support/privacy">Firebase’s data retention details</a>. For questions or to request access, correction or deletion, email <a href="mailto:support@cheltu.ro">support@cheltu.ro</a>.</p>
             </div>
 
             <div class="privacy-section">
@@ -886,69 +864,50 @@
         </div>
 
         <!-- ITALIAN -->
-        <div id="privacy-it" class="terms-lang-content" style="display: none;">
+        <div id="privacy-it" class="terms-lang-content" lang="it" hidden>
             <div class="privacy-section">
-                <h3>Raccolta dei dati</h3>
-                <p>Raccogliamo solo i dati necessari per il servizio di scansione degli scontrini. I dati dei tuoi scontrini sono salvati localmente sul tuo dispositivo e, facoltativamente, sincronizzati con il tuo account iCloud personale.</p>
+                <h3>Quando scansioni uno scontrino</h3>
+                <p>Cheltu usa la fotocamera per scansionare scontrini e codici a barre. Apple Vision riconosce il testo sul dispositivo senza caricare la foto su un server per la lettura. Puoi anche salvare la foto nella libreria fotografica.</p>
+                <p>Cheltu salva gli scontrini e i budget sul dispositivo, dove assegna le categorie, calcola le spese e prepara i resoconti. Non vendiamo i tuoi dati personali né li condividiamo con altre aziende per scopi di marketing.</p>
             </div>
 
             <div class="privacy-section">
-                <h3>Uso dei dati</h3>
-                <p>I dati dei tuoi scontrini sono usati esclusivamente per il funzionamento dell'app. Non vendiamo, condividiamo né trasferiamo i tuoi dati personali a terzi per scopi di marketing.</p>
+                <h3>Backup ed esportazione</h3>
+                <p>Puoi creare un backup locale o, con Cheltu Pro, salvarlo nel tuo account iCloud personale, gestito da Apple. Non possiamo accedere al tuo backup iCloud. Quando esporti o condividi file, scegli dove salvarli e a chi inviarli.</p>
             </div>
 
             <div class="privacy-section">
-                <h3>Conservazione dei dati</h3>
-                <p>Tutti i dati degli scontrini sono conservati in modo sicuro sul tuo dispositivo e, facoltativamente, nel tuo account iCloud personale. Non abbiamo accesso ai tuoi dati.</p>
+                <h3>Invio di uno scontrino al nostro team</h3>
+                <p>Puoi usare Cheltu senza un account. Se scegli “Qualcosa letto male?”, l’app prepara un’email o apre le opzioni di condivisione. La segnalazione può includere la foto, il testo riconosciuto e i dettagli dello scontrino. Decidi tu se inviarla e a chi.</p>
+                <p>Se ci invii una segnalazione via email, riceviamo il tuo indirizzo e il messaggio. Usiamo lo scontrino solo per migliorare il riconoscimento. Per chiedere la cancellazione dell’email, scrivi a <a href="mailto:support@cheltu.ro">support@cheltu.ro</a>.</p>
             </div>
 
             <div class="privacy-section">
-                <h3>Fotocamera e foto</h3>
-                <p>L'app usa la fotocamera per scansionare scontrini e codici a barre. Le foto vengono elaborate sul dispositivo e non vengono caricate su alcun server. Puoi facoltativamente salvare le foto scansionate nella tua libreria.</p>
+                <h3>Uso dell’app e diagnostica</h3>
+                <p>All’avvio Cheltu inizializza i servizi Google Firebase. Firebase Analytics ci aiuta a capire quali funzioni vengono usate. Gli eventi possono includere l’ora di un’azione, il numero di articoli, la valuta, il raggiungimento di una soglia di budget e lo stato dell’abbonamento.</p>
+                <p>Firebase Crashlytics ci aiuta a individuare le cause degli arresti anomali. I rapporti possono includere azioni recenti e dettagli tecnici. Firebase Performance Monitoring può misurare i tempi di avvio e la durata delle richieste di rete. Questi servizi possono trattare informazioni sul dispositivo, l’indirizzo IP e identificatori che permettono di collegare eventi alla stessa installazione dell’app.</p>
+                <p>In alcune versioni dell’app gli eventi di utilizzo possono includere la categoria dello scontrino o l’importo del budget. I rapporti sugli arresti anomali possono includere il nome del negozio e il totale dello scontrino. Questi dettagli possono rivelare abitudini di acquisto.</p>
             </div>
 
             <div class="privacy-section">
-                <h3>Elaborazione OCR (riconoscimento ottico dei caratteri)</h3>
-                <p>Il riconoscimento del testo degli scontrini avviene tramite Apple Vision. Tutta l'elaborazione avviene localmente sul tuo dispositivo: nessuna immagine o testo viene inviato a server esterni.</p>
+                <h3>Ricerca dei prodotti e aggiornamenti</h3>
+                <p>Quando cerchi un prodotto tramite codice a barre, Cheltu invia il codice a Open Food Facts. Il codice può identificare il prodotto. Per verificare la disponibilità di aggiornamenti, Cheltu può contattare Apple e cheltu.ro. Questi servizi ricevono anche dati di connessione come l’indirizzo IP.</p>
             </div>
 
             <div class="privacy-section">
-                <h3>Inviarci uno scontrino</h3>
-                <p>Se uno scontrino è stato letto male, puoi scegliere di inviarcelo da "Qualcosa letto male?". Cheltu apre un'email con la foto dello scontrino, il testo letto e i dettagli trovati. Non viene inviato nulla finché non premi Invia, e lo usiamo solo per migliorare la lettura degli scontrini. Cheltu non invia mai scontrini da solo. Per far cancellare un'email inviata, scrivici a <a href="mailto:support@cheltu.ro" style="color: var(--green-dark);">support@cheltu.ro</a>.</p>
+                <h3>Abbonamenti</h3>
+                <p>Apple gestisce i pagamenti tramite l’App Store. Cheltu verifica lo stato dell’abbonamento per attivare le funzioni Pro. Non riceviamo i dati della tua carta.</p>
             </div>
 
             <div class="privacy-section">
-                <h3>Analisi e segnalazione dei crash</h3>
-                <p>Usiamo Firebase Analytics e Firebase Crashlytics per capire come viene usata l'app e correggere gli errori. Questi dati sono anonimi e non includono il contenuto degli scontrini né informazioni finanziarie personali. <a href="https://policies.google.com/privacy" style="color: var(--green-dark);">Scopri di più sulle pratiche sulla privacy di Google</a>.</p>
+                <h3>Visite a cheltu.ro</h3>
+                <p>Usiamo <a href="https://developers.cloudflare.com/web-analytics/get-started/rum-beacon/">Cloudflare Web Analytics</a> per misurare le visite e i tempi di caricamento delle pagine. Quando ti avvicini alla sezione delle novità, il browser può richiedere ad Apple le note dell’ultima versione. Questi fornitori ricevono dati di connessione, incluso l’indirizzo IP. I caratteri e i badge dell’App Store vengono caricati da cheltu.ro.</p>
             </div>
 
             <div class="privacy-section">
-                <h3>Servizi di terze parti</h3>
-                <p>L'app utilizza i seguenti servizi di terze parti:</p>
-                <ul>
-                    <li><strong>Firebase Analytics &amp; Crashlytics</strong>: analisi d'uso anonime e segnalazione dei crash. Non vengono raccolti dati personali identificabili.</li>
-                    <li><strong>Open Food Facts (openfoodfacts.org)</strong>: ricerca dei prodotti tramite codice a barre. Viene trasmesso solo il numero del codice a barre, senza dati personali.</li>
-                </ul>
-            </div>
-
-            <div class="privacy-section">
-                <h3>Acquisti in-app</h3>
-                <p>Gli abbonamenti sono gestiti tramite l'App Store di Apple. Non abbiamo accesso ai tuoi dati di pagamento. La gestione dei dati di acquisto è regolata dall'informativa sulla privacy di Apple.</p>
-            </div>
-
-            <div class="privacy-section">
-                <h3>Backup iCloud (Pro)</h3>
-                <p>La funzione di backup iCloud, disponibile nella versione Pro, usa l'account iCloud dell'utente per conservare una copia di sicurezza. I dati sono gestiti da Apple secondo l'informativa sulla privacy di Apple e non sono accessibili allo sviluppatore.</p>
-            </div>
-
-            <div class="privacy-section">
-                <h3>I tuoi diritti</h3>
-                <p>Puoi eliminare tutti i tuoi dati in qualsiasi momento da Impostazioni → Cancella tutti i dati. Poiché i dati sono salvati localmente sul dispositivo e nel tuo account iCloud personale, eliminandoli vengono rimossi completamente. Non ne conserviamo alcuna copia, tranne gli scontrini che scegli di inviarci via email.</p>
-            </div>
-
-            <div class="privacy-section">
-                <h3>Nessun account</h3>
-                <p>Cheltu non richiede né offre la creazione di un account. Non vengono raccolti indirizzi email, numeri di telefono o altri dati identificativi. Se ci scrivi, ad esempio per inviare uno scontrino, vediamo l'indirizzo da cui scrivi.</p>
+                <h3>Conservazione e cancellazione dei dati</h3>
+                <p>In Cheltu, Impostazioni → Cancella tutti i dati elimina gli scontrini, i negozi, i budget e le correzioni delle categorie apprese dall’app. Le preferenze vengono mantenute. Elimina separatamente i backup locali e su iCloud, le foto nella libreria e i file esportati.</p>
+                <p>La cancellazione nell’app non ritira i messaggi inviati né elimina i dati già trasmessi a Firebase. I tempi di conservazione dipendono dal servizio e dalle sue impostazioni. Consulta i <a href="https://firebase.google.com/support/privacy">dettagli sulla conservazione dei dati in Firebase</a>. Per domande o per chiedere l’accesso, la rettifica o la cancellazione dei dati, scrivi a <a href="mailto:support@cheltu.ro">support@cheltu.ro</a>.</p>
             </div>
 
             <div class="privacy-section">
@@ -970,17 +929,27 @@
 
     <!-- TERMS & CONDITIONS -->
     <section class="privacy-policy" id="terms">
-        <h2>Termeni și Condiții <span style="font-size: 16px; font-weight: 400; color: var(--text-secondary);">/ Terms & Conditions</span></h2>
-        <p class="updated">Ultima actualizare / Last updated: Martie / March 2026</p>
+        <div lang="ro">
+            <h2>Termeni și condiții</h2>
+            <p class="updated"><time datetime="2026-12-17">Ultima actualizare pe 17 decembrie 2026</time></p>
+        </div>
+        <div lang="en" hidden>
+            <h2>Terms &amp; Conditions</h2>
+            <p class="updated"><time datetime="2026-12-17">Last updated on December 17, 2026</time></p>
+        </div>
+        <div lang="it" hidden>
+            <h2>Termini e condizioni</h2>
+            <p class="updated"><time datetime="2026-12-17">Ultimo aggiornamento il 17 dicembre 2026</time></p>
+        </div>
 
         <div class="terms-lang-toggle">
-            <button class="terms-lang-btn active" data-lang="ro" onclick="switchTermsLang('ro')">🇷🇴 Română</button>
-            <button class="terms-lang-btn" data-lang="en" onclick="switchTermsLang('en')">🇬🇧 English</button>
-            <button class="terms-lang-btn" data-lang="it" onclick="switchTermsLang('it')">🇮🇹 Italiano</button>
+            <button class="terms-lang-btn active" data-lang="ro" aria-pressed="true" onclick="switchTermsLang('ro')">🇷🇴 Română</button>
+            <button class="terms-lang-btn" data-lang="en" aria-pressed="false" onclick="switchTermsLang('en')">🇬🇧 English</button>
+            <button class="terms-lang-btn" data-lang="it" aria-pressed="false" onclick="switchTermsLang('it')">🇮🇹 Italiano</button>
         </div>
 
         <!-- ROMANIAN -->
-        <div id="terms-ro" class="terms-lang-content">
+        <div id="terms-ro" class="terms-lang-content" lang="ro">
             <div class="privacy-section">
                 <h3>1. Acceptarea Termenilor</h3>
                 <p>Prin descărcarea, instalarea sau utilizarea aplicației Cheltu („Aplicația"), accepți acești Termeni și Condiții. Dacă nu ești de acord cu acești termeni, te rugăm să nu utilizezi Aplicația.</p>
@@ -988,7 +957,7 @@
 
             <div class="privacy-section">
                 <h3>2. Descrierea Serviciului</h3>
-                <p>Cheltu este o aplicație de urmărire a cheltuielilor care permite scanarea bonurilor fiscale, gestionarea bugetului și analiza cheltuielilor. Aplicația procesează toate datele local pe dispozitivul tău și nu necesită crearea unui cont.</p>
+                <p>Cheltu îți permite să scanezi bonuri, să gestionezi bugetul și să analizezi cheltuielile. Scanarea și analiza cheltuielilor au loc pe dispozitiv. Nu ai nevoie de un cont Cheltu.</p>
             </div>
 
             <div class="privacy-section">
@@ -1003,15 +972,15 @@
                     <li><strong>Cheltu Pro, lunar</strong></li>
                     <li><strong>Cheltu Pro, anual</strong></li>
                 </ul>
-                <p style="margin-top: 12px;">Prețul actualizat în moneda ta este afișat în App Store înainte de cumpărare.</p>
-                <p style="margin-top: 12px;">Ambele abonamente includ o perioadă de încercare gratuită de 7 zile. Perioada de încercare gratuită începe imediat la activare. La sfârșitul perioadei de încercare, abonamentul se convertește automat în abonament plătit, cu excepția cazului în care este anulat cu cel puțin 24 de ore înainte de expirarea perioadei de încercare.</p>
-                <p style="margin-top: 12px;">Abonamentele se reînnoiesc automat la sfârșitul fiecărei perioade, cu excepția cazului în care sunt anulate cu cel puțin 24 de ore înainte de finalul perioadei curente. Contul tău Apple va fi debitat pentru reînnoire în ultimele 24 de ore ale perioadei curente.</p>
+                <p style="margin-top: 12px;">Înainte să confirmi achiziția, App Store îți arată prețul în moneda ta, perioada de facturare și condițiile oricărei oferte disponibile.</p>
+                <p style="margin-top: 12px;">Poți beneficia de o perioadă de probă gratuită dacă există o ofertă pentru abonamentul ales și ești eligibil. Durata apare înainte de confirmare. La finalul perioadei de probă, abonamentul devine automat plătit la prețul afișat dacă nu îl anulezi la timp.</p>
+                <p style="margin-top: 12px;">Abonamentul se reînnoiește automat lunar sau anual până la anulare. Apple poate debita contul tău pentru reînnoire în ultimele 24 de ore ale perioadei curente.</p>
                 <p style="margin-top: 12px;">Funcționalitățile Cheltu Pro includ: analize lunare și anuale, comparații între perioade, backup iCloud și export de date în format CSV și PDF.</p>
             </div>
 
             <div class="privacy-section">
                 <h3>5. Gestionarea Abonamentelor</h3>
-                <p>Poți gestiona sau anula abonamentul în orice moment din Setările dispozitivului tău → Apple ID → Abonamente. Anularea intră în vigoare la sfârșitul perioadei de facturare curente. Porțiunile neutilizate ale perioadei de încercare gratuite se pierd la achiziționarea unui abonament.</p>
+                <p>Pe iPhone, deschide Configurări → numele tău → Abonamente → Cheltu pentru a gestiona sau anula abonamentul. Ca să eviți plata, anulează cu cel puțin 24 de ore înainte de sfârșitul perioadei de probă sau de facturare.</p>
             </div>
 
             <div class="privacy-section">
@@ -1021,7 +990,7 @@
 
             <div class="privacy-section">
                 <h3>7. Datele Utilizatorului</h3>
-                <p>Toate datele generate prin utilizarea Aplicației (bonuri scanate, bugete, categorii) sunt stocate local pe dispozitivul tău. Cheltu nu are acces la aceste date. Ești singurul responsabil pentru crearea de copii de siguranță ale datelor tale. Ștergerea aplicației fără un backup prealabil va duce la pierderea permanentă a datelor.</p>
+                <p>Cheltu salvează bonurile, bugetele și categoriile pe dispozitiv. Ești responsabil de crearea copiilor de siguranță. Dacă ștergi aplicația fără o copie de siguranță, pierzi datele locale. <a href="?lang=ro#privacy" onclick="switchPrivacyLang('ro')">Politica de confidențialitate</a> descrie backupurile, partajarea și datele de utilizare și diagnostic.</p>
             </div>
 
             <div class="privacy-section">
@@ -1056,7 +1025,7 @@
         </div>
 
         <!-- ENGLISH -->
-        <div id="terms-en" class="terms-lang-content" style="display: none;">
+        <div id="terms-en" class="terms-lang-content" lang="en" hidden>
             <div class="privacy-section">
                 <h3>1. Acceptance of Terms</h3>
                 <p>By downloading, installing, or using the Cheltu application ("the App"), you agree to these Terms and Conditions. If you do not agree with these terms, please do not use the App.</p>
@@ -1064,7 +1033,7 @@
 
             <div class="privacy-section">
                 <h3>2. Description of Service</h3>
-                <p>Cheltu is an expense tracking application that allows you to scan receipts, manage your budget, and analyze your spending. The App processes all data locally on your device and does not require creating an account.</p>
+                <p>Cheltu lets you scan receipts, manage a budget and review spending. Receipt scanning and spending analysis take place on your device. You can use the app without a Cheltu account.</p>
             </div>
 
             <div class="privacy-section">
@@ -1079,15 +1048,15 @@
                     <li><strong>Cheltu Pro, monthly</strong></li>
                     <li><strong>Cheltu Pro, yearly</strong></li>
                 </ul>
-                <p style="margin-top: 12px;">The current price in your currency is shown in the App Store before purchase.</p>
-                <p style="margin-top: 12px;">Both subscriptions include a 7-day free trial. The free trial begins immediately upon activation. At the end of the trial period, the subscription automatically converts to a paid subscription unless cancelled at least 24 hours before the trial period expires.</p>
-                <p style="margin-top: 12px;">Subscriptions automatically renew at the end of each period unless cancelled at least 24 hours before the end of the current period. Your Apple account will be charged for renewal within 24 hours prior to the end of the current period.</p>
+                <p style="margin-top: 12px;">Before you confirm a purchase, the App Store shows the price in your currency, the billing period and the terms of any available offer.</p>
+                <p style="margin-top: 12px;">You can start a free trial if the selected plan offers one and you are eligible. The duration is shown before confirmation. At the end of the trial, the subscription automatically becomes a paid subscription at the displayed price unless you cancel in time.</p>
+                <p style="margin-top: 12px;">Your subscription renews automatically every month or year until you cancel. Apple may charge your account for renewal during the last 24 hours of the current period.</p>
                 <p style="margin-top: 12px;">Cheltu Pro features include: monthly and yearly analytics, period-over-period comparisons, iCloud backup, and data export in CSV and PDF formats.</p>
             </div>
 
             <div class="privacy-section">
                 <h3>5. Managing Subscriptions</h3>
-                <p>You can manage or cancel your subscription at any time from your device Settings → Apple ID → Subscriptions. Cancellation takes effect at the end of the current billing period. Any unused portion of a free trial is forfeited upon purchasing a subscription.</p>
+                <p>On iPhone, open Settings → your name → Subscriptions → Cheltu to manage or cancel your subscription. To avoid a charge, cancel at least 24 hours before the trial or billing period ends.</p>
             </div>
 
             <div class="privacy-section">
@@ -1097,7 +1066,7 @@
 
             <div class="privacy-section">
                 <h3>7. User Data</h3>
-                <p>All data generated through the use of the App (scanned receipts, budgets, categories) is stored locally on your device. Cheltu does not have access to this data. You are solely responsible for backing up your data. Deleting the app without a prior backup will result in permanent data loss.</p>
+                <p>Cheltu stores receipts, budgets and categories on your device. You are responsible for making backups. If you delete the app without a backup, you lose your local data. Our <a href="?lang=en#privacy" onclick="switchPrivacyLang('en')">privacy policy</a> explains backups, sharing, usage data and diagnostics.</p>
             </div>
 
             <div class="privacy-section">
@@ -1132,7 +1101,7 @@
         </div>
 
         <!-- ITALIAN -->
-        <div id="terms-it" class="terms-lang-content" style="display: none;">
+        <div id="terms-it" class="terms-lang-content" lang="it" hidden>
             <div class="privacy-section">
                 <h3>1. Accettazione dei termini</h3>
                 <p>Scaricando, installando o usando l'applicazione Cheltu ("l'App"), accetti questi Termini e Condizioni. Se non sei d'accordo con questi termini, ti preghiamo di non usare l'App.</p>
@@ -1140,7 +1109,7 @@
 
             <div class="privacy-section">
                 <h3>2. Descrizione del servizio</h3>
-                <p>Cheltu è un'applicazione per il monitoraggio delle spese che permette di scansionare scontrini, gestire il budget e analizzare le spese. L'App elabora tutti i dati localmente sul tuo dispositivo e non richiede la creazione di un account.</p>
+                <p>Cheltu ti permette di scansionare scontrini, gestire il budget e analizzare le spese. La scansione e l’analisi delle spese avvengono sul dispositivo. Puoi usare l’app senza un account Cheltu.</p>
             </div>
 
             <div class="privacy-section">
@@ -1155,15 +1124,15 @@
                     <li><strong>Cheltu Pro, mensile</strong></li>
                     <li><strong>Cheltu Pro, annuale</strong></li>
                 </ul>
-                <p style="margin-top: 12px;">Il prezzo aggiornato nella tua valuta è mostrato nell'App Store prima dell'acquisto.</p>
-                <p style="margin-top: 12px;">Entrambi gli abbonamenti includono una prova gratuita di 7 giorni. La prova gratuita inizia subito all'attivazione. Al termine della prova, l'abbonamento si converte automaticamente in abbonamento a pagamento, salvo disdetta almeno 24 ore prima della scadenza della prova.</p>
-                <p style="margin-top: 12px;">Gli abbonamenti si rinnovano automaticamente alla fine di ogni periodo, salvo disdetta almeno 24 ore prima della fine del periodo corrente. L'addebito sul tuo account Apple avviene nelle 24 ore precedenti la fine del periodo corrente.</p>
+                <p style="margin-top: 12px;">Prima della conferma dell’acquisto, l’App Store mostra il prezzo nella tua valuta, il periodo di fatturazione e le condizioni di eventuali offerte disponibili.</p>
+                <p style="margin-top: 12px;">La prova gratuita è disponibile solo se il piano scelto la prevede e hai i requisiti per usufruirne. La durata è indicata prima della conferma. Al termine della prova, l’abbonamento diventa automaticamente a pagamento al prezzo indicato, salvo disdetta in tempo utile.</p>
+                <p style="margin-top: 12px;">L’abbonamento si rinnova automaticamente ogni mese o ogni anno fino alla disdetta. Apple può addebitare il rinnovo sul tuo account nelle ultime 24 ore del periodo in corso.</p>
                 <p style="margin-top: 12px;">Le funzionalità di Cheltu Pro includono: statistiche mensili e annuali, confronti tra periodi, backup iCloud ed esportazione dei dati in formato CSV e PDF.</p>
             </div>
 
             <div class="privacy-section">
                 <h3>5. Gestione degli abbonamenti</h3>
-                <p>Puoi gestire o annullare l'abbonamento in qualsiasi momento da Impostazioni del dispositivo → Apple ID → Abbonamenti. L'annullamento ha effetto alla fine del periodo di fatturazione corrente. Le parti non utilizzate della prova gratuita si perdono al momento dell'acquisto di un abbonamento.</p>
+                <p>Su iPhone, apri Impostazioni → il tuo nome → Abbonamenti → Cheltu per gestire o annullare l’abbonamento. Per evitare un addebito, annullalo almeno 24 ore prima della fine della prova o del periodo di fatturazione.</p>
             </div>
 
             <div class="privacy-section">
@@ -1173,7 +1142,7 @@
 
             <div class="privacy-section">
                 <h3>7. Dati dell'utente</h3>
-                <p>Tutti i dati generati dall'uso dell'App (scontrini scansionati, budget, categorie) sono salvati localmente sul tuo dispositivo. Cheltu non ha accesso a questi dati. Sei l'unico responsabile del backup dei tuoi dati. Eliminare l'app senza un backup preventivo comporta la perdita permanente dei dati.</p>
+                <p>Cheltu salva gli scontrini, i budget e le categorie sul dispositivo. Sei responsabile della creazione dei backup. Se elimini l’app senza un backup, perdi i dati locali. L’<a href="?lang=it#privacy" onclick="switchPrivacyLang('it')">informativa sulla privacy</a> descrive i backup, la condivisione, i dati di utilizzo e la diagnostica.</p>
             </div>
 
             <div class="privacy-section">
@@ -1238,23 +1207,30 @@
     })();
     </script>
     <script>
+    // A file preview needs a filename. Web servers resolve the directory links.
+    if (location.protocol === 'file:') {
+        const languageLink = document.querySelector('a.lang');
+        languageLink.href = new URL('index.html', languageLink.href).href;
+    }
+
     var LEGAL_LANGS = ['ro', 'en', 'it'];
     function setLegalLang(section, lang) {
         if (LEGAL_LANGS.indexOf(lang) === -1) return;
-        LEGAL_LANGS.forEach(function(l) {
-            var el = document.getElementById(section + '-' + l);
-            if (el) el.style.display = l === lang ? 'block' : 'none';
+        document.querySelectorAll('#' + section + ' > [lang]').forEach(function(el) {
+            el.hidden = el.lang !== lang;
         });
         var btns = document.querySelectorAll('#' + section + ' .terms-lang-btn');
         btns.forEach(function(btn) {
-            btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+            var selected = btn.getAttribute('data-lang') === lang;
+            btn.classList.toggle('active', selected);
+            btn.setAttribute('aria-pressed', String(selected));
         });
     }
     function switchTermsLang(lang) { setLegalLang('terms', lang); }
     function switchPrivacyLang(lang) { setLegalLang('privacy', lang); }
 
     // The app links here with ?lang=ro|en|it (#privacy / #terms) so the legal
-    // pages open in the app's language. Default stays Romanian.
+    // pages open in the app's language. Otherwise use this page's default.
     (function() {
         var lang = new URLSearchParams(window.location.search).get('lang');
         if (lang && LEGAL_LANGS.indexOf(lang) !== -1) {
@@ -1263,31 +1239,25 @@
         }
     })();
 
-    // The release-notes loader inserts content above the legal sections after
-    // the browser has already scrolled to the hash, so the viewport ends up
-    // mid-section. Re-align once late layout has settled.
-    function realignHash() {
+    // Re-align direct policy links after fonts and translated content settle.
+    window.addEventListener('load', function() {
         var hash = window.location.hash;
         if (hash !== '#privacy' && hash !== '#terms') return;
         var el = document.querySelector(hash);
-        if (el) el.scrollIntoView();
-    }
-    window.addEventListener('load', function() {
-        realignHash();
-        setTimeout(realignHash, 700);
+        if (el) el.scrollIntoView({ behavior: 'instant' });
     });
     </script>
     <!-- Auto-load the latest release notes from the App Store (so the newest "Noutăți" entry never needs manual editing) -->
     <script>
-    (async function loadLatestRelease() {
+    async function loadLatestRelease(section) {
         try {
             const APP_ID = "6760303155";
-            const res = await fetch(`https://itunes.apple.com/lookup?id=${APP_ID}&country=ro&lang=ro_ro&t=${Date.now()}`);
+            const res = await fetch(`https://itunes.apple.com/lookup?id=${APP_ID}&country=ro&lang=ro_ro`, {
+                credentials: 'omit',
+                referrerPolicy: 'no-referrer'
+            });
             const app = (await res.json()).results[0];
             if (!app || !app.releaseNotes) return;
-
-            const section = document.querySelector("#whats-new");
-            if (!section) return;
 
             // Don't duplicate a version that's already hardcoded in the static history.
             const existing = [...section.querySelectorAll(".update-version")]
@@ -1326,22 +1296,22 @@
             // Insert above the static history (right after the intro paragraph).
             const intro = section.querySelector("p");
             if (intro) intro.after(item); else section.appendChild(item);
-            if (typeof realignHash === "function") realignHash();
-        } catch (e) {
-            // Fail silently — the static entries remain as a fallback.
-        } finally {
-            // Keep the section bounded: only show the most recent N releases.
-            // Set MAX_VISIBLE to 1 to show just the latest release.
-            const MAX_VISIBLE = 1;
-            const section = document.querySelector("#whats-new");
-            if (section) {
-                section.querySelectorAll(".update-item")
-                    .forEach((el, i) => { el.style.display = i < MAX_VISIBLE ? "" : "none"; });
-            }
+        } catch {
+            // Keep the bundled release notes when Apple is unavailable.
         }
-    })();
+    }
+
+    // App links to the policies need no App Store request. Fetch only near the release notes.
+    const releases = document.getElementById('whats-new');
+    if (releases && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            observer.disconnect();
+            loadLatestRelease(releases);
+        }, { rootMargin: '250px 0px' });
+        observer.observe(releases);
+    }
     </script>
-    <!-- Cloudflare Web Analytics — cookieless, privacy-first -->
     <script>
         (function () {
             var frame = document.getElementById('heroAnim');
@@ -1353,8 +1323,8 @@
         })();
     </script>
 
+    <!-- Cloudflare Web Analytics -->
     <script defer src='https://static.cloudflareinsights.com/beacon.min.js'
             data-cf-beacon='{"token": "47d68d8b98ce4c66b4be34bbd58e87f0"}'></script>
-    <!-- End Cloudflare Web Analytics -->
 </body>
 </html>

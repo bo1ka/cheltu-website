@@ -12,4 +12,8 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://cheltu.ro/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://cheltu.ro/en/"/>
   </url>
+  <url>
+    <loc>https://cheltu.ro/aplicatie-cheltuieli/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
 </urlset>

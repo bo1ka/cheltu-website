@@ -245,6 +245,7 @@ PAIRS = [
     ('class="terms-lang-btn" data-lang="en" aria-pressed="false"',
      'class="terms-lang-btn active" data-lang="en" aria-pressed="true"', 2),
     ('<p>&copy; 2026 Cheltu. Toate drepturile rezervate.</p>', '<p>&copy; 2026 Cheltu. All rights reserved.</p>', 1),
+    ('                <a href="aplicatie-cheltuieli/">Evidența cheltuielilor</a>\n', '', 1),
     ('aria-label="Subsol"', 'aria-label="Footer"', 1),
     ('<a href="#privacy">Confidențialitate</a>', '<a href="#privacy">Privacy</a>', 1),
     ('<a href="#terms">Termeni</a>', '<a href="#terms">Terms</a>', 1),

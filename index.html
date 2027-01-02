@@ -764,8 +764,8 @@
 
             <div class="privacy-section">
                 <h3>Utilizarea aplicației și diagnosticare</h3>
-                <p>La pornire, Cheltu inițializează servicii Google Firebase. Firebase Analytics ne ajută să înțelegem ce funcții sunt folosite. Evenimentele pot include ora unei acțiuni, numărul de bonuri și de articole, moneda, rezultatul scanării, pragurile de buget atinse și starea abonamentului. Rezultatul indică dacă scanarea a reușit.</p>
-                <p>Firebase Crashlytics ne ajută să identificăm cauzele blocărilor. Rapoartele pot include acțiuni recente și detalii tehnice. Firebase Performance Monitoring poate măsura timpul de pornire și durata cererilor de rețea. Aceste servicii pot prelucra informații despre dispozitiv, adresa IP și identificatori care pot asocia evenimentele cu aceeași instalare a aplicației.</p>
+                <p>La pornire, Cheltu inițializează serviciile Google Firebase. Firebase Analytics ne ajută să înțelegem ce funcții sunt folosite. Evenimentele pot include ora unei acțiuni, numărul de bonuri și de articole, moneda, dacă scanarea a reușit, achiziția unui abonament sau starea acestuia. Începând cu versiunea 1.6.4 (build 2), Cheltu nu mai trimite către Firebase pragurile de buget atinse, alertele de cheltuieli neobișnuite sau opțiunile de deducere alese.</p>
+                <p>Firebase Crashlytics ne ajută să identificăm cauzele blocărilor folosind detalii tehnice și acțiuni recente. Firebase Performance Monitoring măsoară timpul de pornire și durata cererilor de rețea. Firebase poate prelucra informații despre dispozitiv și poate estima orașul sau țara în care te afli pe baza adresei IP. Identificatorii de instalare permit asocierea evenimentelor din aceeași instalare a aplicației. Începând cu versiunea 1.6.4 (build 2), am dezactivat în Firebase Analytics colectarea identificatorului Apple pentru furnizor (IDFV).</p>
                 <p>În unele versiuni, evenimentele de utilizare pot include categoria bonului sau suma bugetului. Rapoartele de blocare pot include numele magazinului și totalul bonului. Aceste informații pot dezvălui obiceiuri de cumpărare.</p>
             </div>
 
@@ -834,8 +834,8 @@
 
             <div class="privacy-section">
                 <h3>App usage and diagnostics</h3>
-                <p>Cheltu starts Google Firebase services when you open the app. Firebase Analytics helps us understand which features people use. Events can include the time of an action, receipt and item counts, currency, whether a scan succeeded, budget thresholds reached and subscription status.</p>
-                <p>Firebase Crashlytics helps us diagnose crashes. Reports can include recent actions and technical details. Firebase Performance Monitoring can measure app startup and network request times. These services may process device information, your IP address and identifiers that can link events to the same app installation.</p>
+                <p>Cheltu starts Google Firebase services when you open the app. Firebase Analytics helps us understand which features people use. Events can include the time of an action, receipt and item counts, currency, whether a scan succeeded and subscription purchases or status. Starting with version 1.6.4 (build 2), Cheltu keeps budget thresholds, unusual spending alerts and deduction choices out of Firebase.</p>
+                <p>Firebase Crashlytics helps us diagnose crashes using technical details and recent actions. Firebase Performance Monitoring measures app startup and network request times. Firebase may process device information and use your IP address to estimate your city or country. Installation identifiers can link events from the same app installation. Starting with version 1.6.4 (build 2), we disable collection of Apple’s identifier for vendors (IDFV) in Firebase Analytics.</p>
                 <p>In some app versions, usage events can include the receipt category or budget amount. Crash reports can include the store name and receipt total. These details can reveal shopping habits.</p>
             </div>
 
@@ -904,8 +904,8 @@
 
             <div class="privacy-section">
                 <h3>Uso dell’app e diagnostica</h3>
-                <p>All’avvio Cheltu inizializza i servizi Google Firebase. Firebase Analytics ci aiuta a capire quali funzioni vengono usate. Gli eventi possono includere l’ora di un’azione, il numero di scontrini e di articoli, la valuta, l’esito della scansione, le soglie di budget raggiunte e lo stato dell’abbonamento.</p>
-                <p>Firebase Crashlytics ci aiuta a individuare le cause degli arresti anomali. I rapporti possono includere azioni recenti e dettagli tecnici. Firebase Performance Monitoring può misurare i tempi di avvio e la durata delle richieste di rete. Questi servizi possono trattare informazioni sul dispositivo, l’indirizzo IP e identificatori che permettono di collegare eventi alla stessa installazione dell’app.</p>
+                <p>All’avvio Cheltu inizializza i servizi Google Firebase. Firebase Analytics ci aiuta a capire quali funzioni vengono usate. Gli eventi possono includere l’ora di un’azione, il numero di scontrini e di articoli, la valuta, l’esito della scansione, l’acquisto di un abbonamento o il suo stato. Dalla versione 1.6.4 (build 2), Cheltu non invia più a Firebase le soglie di budget raggiunte, gli avvisi di spesa insolita o le opzioni di deduzione scelte.</p>
+                <p>Firebase Crashlytics ci aiuta a individuare le cause degli arresti anomali usando dettagli tecnici e azioni recenti. Firebase Performance Monitoring misura i tempi di avvio e la durata delle richieste di rete. Firebase può trattare informazioni sul dispositivo e usare l’indirizzo IP per stimare la città o il Paese in cui ti trovi. Gli identificatori di installazione consentono di collegare eventi della stessa installazione dell’app. Dalla versione 1.6.4 (build 2), abbiamo disattivato in Firebase Analytics la raccolta dell’identificatore Apple per il fornitore (IDFV).</p>
                 <p>In alcune versioni dell’app gli eventi di utilizzo possono includere la categoria dello scontrino o l’importo del budget. I rapporti sugli arresti anomali possono includere il nome del negozio e il totale dello scontrino. Questi dettagli possono rivelare abitudini di acquisto.</p>
             </div>
 

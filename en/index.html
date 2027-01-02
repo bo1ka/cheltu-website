@@ -100,7 +100,31 @@
         /* ---------- hero ---------- */
         .hero { padding: 132px 0 88px; }
         .hero-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: 56px; align-items: center; }
-        .hero h1 { font-size: clamp(2.7rem, 6vw, 4.2rem); font-weight: 700; letter-spacing: -0.025em; line-height: 0.98; }
+        .hero :is(h1, h2) { text-wrap: balance; font-size: clamp(2.7rem, 6vw, 4.2rem); font-weight: 700; letter-spacing: -0.025em; line-height: 0.98; }
+        .hero-topics:not([hidden]) { display: flex; align-items: center; gap: 24px; margin-bottom: 24px; }
+        .hero-topics button {
+            position: relative; background: none; border: 0; color: var(--ink-soft); cursor: pointer;
+            font: 600 1rem var(--sans); min-height: 44px; min-width: 44px;
+        }
+        .hero-topics button:hover, .hero-topics [aria-pressed="true"] { color: var(--ink); }
+        .hero-topics [aria-pressed]::after {
+            content: ""; position: absolute; inset: auto 0 0; height: 3px; border-radius: 2px;
+            background: var(--mint); transform: scaleX(0); transition: transform .25s ease;
+        }
+        .hero-topics [aria-pressed="true"]::after { transform: scaleX(1); }
+        .hero-play { display: grid; place-items: center; margin-left: -12px; }
+        .hero-play .play-icon, .hero-play.paused .pause-icon { display: none; }
+        .hero-play.paused .play-icon { display: block; }
+        /* The taller panel sets the height so the download link stays in place. */
+        .hero-panels { display: grid; }
+        .hero-panels > div {
+            grid-area: 1 / 1; align-self: center; min-width: 0;
+            transition: opacity .32s ease .18s, transform .38s ease .18s, visibility 0s .18s;
+        }
+        .hero-panels [aria-hidden="true"] {
+            opacity: 0; visibility: hidden; transform: translateY(8px); pointer-events: none;
+            transition: opacity .18s ease, visibility 0s .18s;
+        }
         .hero .lede { font-size: 1.2rem; line-height: 1.5; margin-top: 26px; max-width: 29em; }
         .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; margin-top: 34px; }
         .badge { display: inline-block; border-radius: 10px; }
@@ -387,7 +411,7 @@
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .beam, .parsed .in, .parsed .ok, .nocont { animation: none; }
-            .faq summary::after { transition: none; }
+            .faq summary::after, .hero-panels > div, .hero-panels [aria-hidden="true"], .hero-topics [aria-pressed]::after { transition: none; }
         }
     </style>
 </head>
@@ -413,8 +437,28 @@
         <section class="hero">
             <div class="wrap hero-grid">
                 <div>
-                    <h1>Do you know exactly where your money goes?</h1>
-                    <p class="lede">Take a photo of a receipt and <strong class="brand">Cheltu</strong> reads the store, the items and the total for you. See your spending by category and keep the month's budget under control, right on your phone.</p>
+                    <div class="hero-copy">
+                        <div class="hero-topics" role="group" aria-label="What you can do with Cheltu" hidden>
+                            <button type="button" aria-pressed="true" aria-controls="hero-spending">Spending</button>
+                            <button type="button" aria-pressed="false" aria-controls="hero-report">Expense reports</button>
+                            <button type="button" class="hero-play" aria-label="Pause automatic rotation" data-play="Start automatic rotation" data-pause="Pause automatic rotation">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path class="pause-icon" d="M4 3h2.5v10H4zm5.5 0H12v10H9.5z"/>
+                                    <path class="play-icon" d="M4 2l10 6-10 6z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="hero-panels">
+                            <div id="hero-spending">
+                                <h1>Do you know exactly where your money goes?</h1>
+                                <p class="lede">Take a photo of a receipt and <strong class="brand">Cheltu</strong> reads the store, the items and the total for you. See your spending by category and keep the month's budget under control, right on your phone.</p>
+                            </div>
+                            <div id="hero-report" aria-hidden="true">
+                                <h2>Need an expense report?</h2>
+                                <p class="lede">With <strong class="brand">Cheltu Pro</strong>, choose how much to claim for each receipt. Export your expense report as a PDF or CSV, ready to send to accounting.</p>
+                            </div>
+                        </div>
+                    </div>
                     <div class="cta">
                         <a class="badge" href="https://apps.apple.com/app/apple-store/id6760303155?pt=128636964&amp;ct=web-cheltu-ro-en&amp;mt=8">
                             <img src="../assets/app-store-en.svg" alt="Download on the App Store" width="168" height="56">
@@ -1333,6 +1377,59 @@
         }, { rootMargin: '250px 0px' });
         observer.observe(releases);
     }
+    </script>
+    <script>
+        (function () {
+            const controls = document.querySelector('.hero-topics');
+            const choices = [...controls.querySelectorAll('[aria-controls]')];
+            const panels = controls.nextElementSibling;
+            const play = controls.querySelector('.hero-play');
+            const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            let active = 0;
+            let rotating = !motion.matches;
+            let visible = true;
+            let timer;
+
+            function schedule() {
+                clearTimeout(timer);
+                play.classList.toggle('paused', !rotating);
+                play.setAttribute('aria-label', rotating ? play.dataset.pause : play.dataset.play);
+                panels.setAttribute('aria-live', rotating ? 'off' : 'polite');
+                if (rotating && visible && !document.hidden) {
+                    timer = setTimeout(() => select((active + 1) % choices.length), 8000);
+                }
+            }
+
+            function select(index) {
+                active = index;
+                choices.forEach((choice, i) => {
+                    choice.setAttribute('aria-pressed', i === active);
+                    document.getElementById(choice.getAttribute('aria-controls')).setAttribute('aria-hidden', i !== active);
+                });
+                schedule();
+            }
+
+            choices.forEach((choice, i) => choice.addEventListener('click', () => {
+                rotating = false;
+                select(i);
+            }));
+            play.addEventListener('click', () => {
+                rotating = !rotating;
+                schedule();
+            });
+            motion.addEventListener('change', () => {
+                if (motion.matches) { rotating = false; schedule(); }
+            });
+            document.addEventListener('visibilitychange', schedule);
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(([entry]) => {
+                    visible = entry.isIntersecting;
+                    schedule();
+                }).observe(panels);
+            }
+            controls.hidden = false;
+            schedule();
+        })();
     </script>
     <script>
         (function () {

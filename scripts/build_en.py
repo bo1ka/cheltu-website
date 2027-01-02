@@ -49,6 +49,14 @@ PAIRS = [
     ('ct=web-cheltu-ro&amp;mt=8">Descarcă</a>', 'ct=web-cheltu-ro-en&amp;mt=8">Download</a>', 1),
 
     # ---------- hero ----------
+    ('aria-label="Ce poți face cu Cheltu"', 'aria-label="What you can do with Cheltu"', 1),
+    ('>Cheltuieli</button>', '>Spending</button>', 1),
+    ('>Decont</button>', '>Expense reports</button>', 1),
+    ('Oprește schimbarea automată', 'Pause automatic rotation', 2),
+    ('Pornește schimbarea automată', 'Start automatic rotation', 1),
+    ('<h2>Ai bonuri de decontat?</h2>', '<h2>Need an expense report?</h2>', 1),
+    ('Cu <strong class="brand">Cheltu Pro</strong> alegi suma deductibilă pentru fiecare bon. Exporți decontul în PDF sau CSV, gata de trimis la contabilitate.',
+     'With <strong class="brand">Cheltu Pro</strong>, choose how much to claim for each receipt. Export your expense report as a PDF or CSV, ready to send to accounting.', 1),
     ('<h1>Știi exact pe ce se duc banii tăi?</h1>', '<h1>Do you know exactly where your money goes?</h1>', 1),
     ('Fotografiezi bonul, iar <strong class="brand">Cheltu</strong> scoate singur magazinul, produsele și totalul. Vezi cheltuielile pe categorii și ții bugetul lunii sub control, direct pe telefon.',
      'Take a photo of a receipt and <strong class="brand">Cheltu</strong> reads the store, the items and the total for you. See your spending by category and keep the month\'s budget under control, right on your phone.', 1),
